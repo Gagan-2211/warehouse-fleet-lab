@@ -1,0 +1,9 @@
+newmtl tex_floor
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd floor.png
+

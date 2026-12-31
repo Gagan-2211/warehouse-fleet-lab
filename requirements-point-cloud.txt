@@ -1,0 +1,6 @@
+# Tested project cloud compatibility target (Python 3.12)
+numpy==1.26.4
+scipy==1.17.0
+opencv-python-headless==4.11.0.86
+PyYAML
+matplotlib

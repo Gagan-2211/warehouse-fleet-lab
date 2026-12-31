@@ -1,0 +1,83 @@
+# Phase 8: handling of real loads. One robot carries a telescopic fork on top of its tower. It takes a small load carrier (KLT, 0.40 x 0.30 x 0.22 m) off a pair of rails, carries it on its own deck and sets it down on another pair of rails.
+# Everything rests on contact, weight and friction: no joint is ever made between load and robot, nothing is moved by setting a pose. All values were declared on 28 December 2026 before anything of this had ever been run.
+# Metres, seconds, kilograms, newtons. Robot frame: x forward, z up from the floor. The fork, its sensors and the smart rails are SIMULATED; no real robot of this kind was used.
+
+robots: [R01]                   # carry the fork. Only the robot with the docking camera: two of the three places need it. All others decline with code "skill"
+
+places:                         # pads with a pair of rails, 0.66 m in front of the robot's centre, inside the outline of what already stood there (0.65 m)
+  RCV-1D: {kind: pallet}        # receiving: rails on a frame above the empty pallet with the docking tote. Aligned by camera
+  STO-A1E: {kind: rack, model: A1}      # storage: rails in the open slot of rack A1, 0.86 m high. No docking tote there: aligned by the robot's own localisation
+  DSP-1D: {kind: pallet}        # dispatch: like receiving. Aligned by camera
+
+load:                           # the carrier: a free rigid body
+  size: [0.30, 0.40, 0.22]      # x, y, z in the frame of the robot that takes it
+  kg: 5.0                       # with its contents
+  mu: 0.5                       # bare rail/deck friction, unchanged (including load-lost fixture)
+  fork_contact_mu: 0.8          # simulated grippy carrier surface + fork coating; effective rail/deck contact remains min(.8,.5)=.5
+  allow_auto_disable: false    # one free slow-moving carrier must retain real momentum through low-speed contacts; no force or attachment
+
+deck:                           # fixed on top of the tower (0.85 m). Everything stays inside the body radius of 0.283 m
+  plate: [0.0, 0.0, 0.8675, 0.44, 0.34, 0.015]      # boxes: centre x y z, size x y z
+  rail_y: 0.145                 # two rails, this far to either side; the load rests on them while the robot drives
+  rail: [0.32, 0.05, 0.055]     # length, width, height
+  top: 0.93                     # upper edge of the rails, the same height at every place
+  lip_h: 0.025                  # edges round the deck: higher than the load rests, lower than the raised load
+  lip_x: 0.21
+  lip_y: 0.26
+  kg: 5.0
+
+fork:                           # three stages, each 0.46 m long, one behind the other. A real telescopic fork with one common drive works like this
+  stages: 3
+  stage: [0.46, 0.12, 0.012]
+  stage_kg: 1.5
+  carriage_kg: 2.0
+  reach: 0.86                   # from the robot's centre to the middle of the load on the rails
+  low: 0.0                      # lift: fork 1.5 cm below the top of the rails ...
+  high: 0.065                   # ... and 5 cm above it
+  below: 0.015
+  slide_mps: 0.15
+  lift_mps: 0.03
+  slide_N: 80                   # force limits of the drives
+  lift_N: 260
+  retention: {height: 0.011, thickness: 0.018, width: 0.12, inner_x: 0.185}  # low visible fore/aft stops on distal fork
+  parking: {torque_Nm: 6.0, kp_Nm_rad: 80.0, kd_Nms_rad: 4.0}  # separate simulated parking-brake actuator on each drive axle, finite effort; no world anchor
+  support: {x: 0.16, y: 0.155, sx: 0.06, sy: 0.045, sz: 0.01, clearance: 0.018, stroke: 0.028, mass_kg: 0.35, mu: 0.9, force_N: 120.0, kp_N_m: 12000.0, kd_Ns_m: 240.0, switch_N: 15.0, stow_m: 0.001}  # four physical floor-contact parking shoes
+  done_m: 0.006                 # a position counts as reached within this distance
+  stowed_m: 0.01                # further out than this the robot must not drive at all
+
+rails:                          # at every place, in the frame of the robot on the pad
+  front: 0.66
+  back: 1.06
+  y: 0.145
+  width: 0.05
+  height: 0.055
+
+checks:                         # what the robot itself has to see before the next step. No true pose is used
+  aside_m: 0.05                 # sideways error at the load: own position error plus reach times own heading error
+  along_m: 0.04
+  heading_deg: 3
+  min_N: 15                     # less on the fork than this: no load
+  rated_kg: 6.0                 # more than this is put back
+  off_N: 6                      # fork free again: less than this
+  switch_N: 3                   # one rail reports "occupied" from this force on
+  settle_s: 0.6                 # a reading has to hold this long
+  step_s: 12                    # time for one movement
+  confirm_s: 3                  # the hub waits this long for the rails of the place to confirm what the robot says
+  silent_s: 1.5                 # no reading from fork or rails for this long: stop
+  lost_s: 0.3                   # a deck switch open this long on the road: the load has slipped
+  leave_s: 45                   # waits this long on the pad for its way to the next place, then goes home with the load
+
+plan_s: 20                      # ceil(max actual mobile commissioning handling times [18.6, 19.2] s)), conservative measured forecast
+draw_W: 60                      # SIMULATED consumption of the fork drives while they move
+tries: 2                        # handlings per trip before the task goes back to the hub
+
+limits:                         # for the scorer, from true poses. Declared before the first run; do not loosen them to get a pass
+  place_m: 0.05                 # middle of the load against the middle of the rails, sideways and along
+  place_deg: 5
+  tilt_deg: 3                   # once set down; on the road 5
+  tilt_road_deg: 5
+  slip_m: 0.03                  # movement of the load on the deck between two handlings
+  drop_m: 0.03                  # height of the load below the deck or rails it should rest on
+  base_m: 0.01                  # the robot stands still while the fork is out
+  touches: 0                    # load or fork against anything but fork, deck and rails
+  hold_s: 1.0

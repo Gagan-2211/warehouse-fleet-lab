@@ -1,0 +1,42 @@
+newmtl c_246_196_28
+Ka 0.9647 0.7686 0.1098
+Kd 0.9647 0.7686 0.1098
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl c_96_104_116
+Ka 0.3765 0.4078 0.4549
+Kd 0.3765 0.4078 0.4549
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl c_52_56_62
+Ka 0.2039 0.2196 0.2431
+Kd 0.2039 0.2196 0.2431
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl tex_txt_ARM_RESERVED_f6c41c_109
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_ARM_RESERVED_f6c41c_109.png
+
+newmtl tex_txt_ARM_RESERVED_f6c41c_29
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_ARM_RESERVED_f6c41c_29.png
+

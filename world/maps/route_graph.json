@@ -1,0 +1,5672 @@
+{
+ "frame": "map",
+ "units": "metres",
+ "directed": true,
+ "roads": [
+  {
+   "id": "S1",
+   "from": "J-SW",
+   "to": "J-S1",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "S2",
+   "from": "J-S1",
+   "to": "J-S2",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "S3",
+   "from": "J-S2",
+   "to": "J-S3",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "S4",
+   "from": "J-S3",
+   "to": "J-S4",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "S5",
+   "from": "J-S4",
+   "to": "J-SE",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "E1",
+   "from": "J-SE",
+   "to": "J-E",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 3
+  },
+  {
+   "id": "E2",
+   "from": "J-E",
+   "to": "J-NE",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 3
+  },
+  {
+   "id": "N1",
+   "from": "J-NW",
+   "to": "J-N1",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "N2",
+   "from": "J-N1",
+   "to": "J-N2",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "N3",
+   "from": "J-N2",
+   "to": "J-N3",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "N4",
+   "from": "J-N3",
+   "to": "J-N4",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "N5",
+   "from": "J-N4",
+   "to": "J-NE",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 2
+  },
+  {
+   "id": "W1",
+   "from": "J-SW",
+   "to": "J-W",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 3
+  },
+  {
+   "id": "W2",
+   "from": "J-W",
+   "to": "J-NW",
+   "rule": "two_way",
+   "width": 3.0,
+   "capacity": 3
+  },
+  {
+   "id": "X1",
+   "from": "J-W",
+   "to": "J-X1",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 1
+  },
+  {
+   "id": "X2",
+   "from": "J-X1",
+   "to": "J-X2",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 2
+  },
+  {
+   "id": "X3",
+   "from": "J-X2",
+   "to": "J-X3",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 2
+  },
+  {
+   "id": "X4",
+   "from": "J-X3",
+   "to": "J-X4",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 2
+  },
+  {
+   "id": "X5",
+   "from": "J-X4",
+   "to": "J-E",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 1
+  },
+  {
+   "id": "A1S",
+   "from": "J-S1",
+   "to": "J-X1",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A1N",
+   "from": "J-X1",
+   "to": "J-N1",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A2N",
+   "from": "J-N2",
+   "to": "J-X2",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A2S",
+   "from": "J-X2",
+   "to": "J-S2",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A3S",
+   "from": "J-S3",
+   "to": "J-X3",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A3N",
+   "from": "J-X3",
+   "to": "J-N3",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A4N",
+   "from": "J-N4",
+   "to": "J-X4",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "A4S",
+   "from": "J-X4",
+   "to": "J-S4",
+   "rule": "one_way",
+   "width": 2.8,
+   "capacity": 2
+  },
+  {
+   "id": "APR-1",
+   "from": "J-HW",
+   "to": "J-HA",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 3
+  },
+  {
+   "id": "APR-2",
+   "from": "J-HA",
+   "to": "J-HB",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 2
+  },
+  {
+   "id": "APR-3",
+   "from": "J-HB",
+   "to": "J-HE",
+   "rule": "two_way",
+   "width": 2.6,
+   "capacity": 2
+  },
+  {
+   "id": "GATE-A",
+   "from": "J-HA",
+   "to": "J-SW",
+   "rule": "two_way",
+   "width": 2.4,
+   "capacity": 1
+  },
+  {
+   "id": "GATE-B",
+   "from": "J-HB",
+   "to": "J-S1",
+   "rule": "two_way",
+   "width": 2.4,
+   "capacity": 1
+  }
+ ],
+ "nodes": {
+  "S1.F.start": [
+   9.3,
+   6.55
+  ],
+  "S1.F.end": [
+   10.7,
+   6.55
+  ],
+  "S1.R.start": [
+   10.7,
+   8.05
+  ],
+  "S1.R.end": [
+   9.3,
+   8.05
+  ],
+  "S2.F.start": [
+   13.7,
+   6.55
+  ],
+  "S2.F.end": [
+   15.7,
+   6.55
+  ],
+  "S2.R.start": [
+   15.7,
+   8.05
+  ],
+  "S2.R.end": [
+   13.7,
+   8.05
+  ],
+  "S3.F.start": [
+   18.7,
+   6.55
+  ],
+  "S3.F.end": [
+   20.7,
+   6.55
+  ],
+  "S3.F.WAIT-S-1.exit": [
+   18.7,
+   6.55
+  ],
+  "S3.F.WAIT-S-1.approach": [
+   18.7,
+   6.55
+  ],
+  "S3.F.WAIT-S-2.exit": [
+   19.8,
+   6.55
+  ],
+  "S3.F.WAIT-S-2.approach": [
+   19.8,
+   6.55
+  ],
+  "S3.R.start": [
+   20.7,
+   8.05
+  ],
+  "S3.R.end": [
+   18.7,
+   8.05
+  ],
+  "S3.R.WAIT-S-1.exit": [
+   18.7,
+   8.05
+  ],
+  "S3.R.WAIT-S-1.approach": [
+   18.7,
+   8.05
+  ],
+  "S3.R.WAIT-S-2.exit": [
+   19.8,
+   8.05
+  ],
+  "S3.R.WAIT-S-2.approach": [
+   19.8,
+   8.05
+  ],
+  "S4.F.start": [
+   23.7,
+   6.55
+  ],
+  "S4.F.end": [
+   25.7,
+   6.55
+  ],
+  "S4.F.TRN-1.exit": [
+   23.7,
+   6.55
+  ],
+  "S4.F.TRN-1.approach": [
+   23.7,
+   6.55
+  ],
+  "S4.F.TRN-2.exit": [
+   25.7,
+   6.55
+  ],
+  "S4.F.TRN-2.approach": [
+   25.7,
+   6.55
+  ],
+  "S4.R.start": [
+   25.7,
+   8.05
+  ],
+  "S4.R.end": [
+   23.7,
+   8.05
+  ],
+  "S4.R.TRN-1.exit": [
+   23.7,
+   8.05
+  ],
+  "S4.R.TRN-1.approach": [
+   23.7,
+   8.05
+  ],
+  "S4.R.TRN-2.exit": [
+   25.7,
+   8.05
+  ],
+  "S4.R.TRN-2.approach": [
+   25.7,
+   8.05
+  ],
+  "S5.F.start": [
+   28.635,
+   6.55
+  ],
+  "S5.F.end": [
+   29.865,
+   6.55
+  ],
+  "S5.F.TRN-3.exit": [
+   28.7,
+   6.55
+  ],
+  "S5.F.TRN-3.approach": [
+   28.7,
+   6.55
+  ],
+  "S5.R.start": [
+   29.865,
+   8.05
+  ],
+  "S5.R.end": [
+   28.635,
+   8.05
+  ],
+  "S5.R.TRN-3.exit": [
+   28.7,
+   8.05
+  ],
+  "S5.R.TRN-3.approach": [
+   28.7,
+   8.05
+  ],
+  "E1.F.start": [
+   32.05,
+   8.8
+  ],
+  "E1.F.end": [
+   32.05,
+   12.6
+  ],
+  "E1.F.DSP-1.exit": [
+   32.05,
+   9.9
+  ],
+  "E1.F.DSP-1.approach": [
+   32.05,
+   9.9
+  ],
+  "E1.F.DSP-2.exit": [
+   32.05,
+   12.6
+  ],
+  "E1.F.DSP-2.approach": [
+   32.05,
+   12.6
+  ],
+  "E1.F.WAIT-SE-1.exit": [
+   32.05,
+   8.8
+  ],
+  "E1.F.WAIT-SE-1.approach": [
+   32.05,
+   8.8
+  ],
+  "E1.F.WAIT-SE-2.exit": [
+   32.05,
+   8.8
+  ],
+  "E1.F.WAIT-SE-2.approach": [
+   32.05,
+   8.8
+  ],
+  "E1.R.start": [
+   30.55,
+   12.6
+  ],
+  "E1.R.end": [
+   30.55,
+   8.8
+  ],
+  "E1.R.DSP-1.exit": [
+   30.55,
+   9.9
+  ],
+  "E1.R.DSP-1.approach": [
+   30.55,
+   9.9
+  ],
+  "E1.R.DSP-2.exit": [
+   30.55,
+   12.6
+  ],
+  "E1.R.DSP-2.approach": [
+   30.55,
+   12.6
+  ],
+  "E1.R.WAIT-SE-1.exit": [
+   30.55,
+   8.8
+  ],
+  "E1.R.WAIT-SE-1.approach": [
+   30.55,
+   8.8
+  ],
+  "E1.R.WAIT-SE-2.exit": [
+   30.55,
+   8.8
+  ],
+  "E1.R.WAIT-SE-2.approach": [
+   30.55,
+   8.8
+  ],
+  "E2.F.start": [
+   32.05,
+   15.6
+  ],
+  "E2.F.end": [
+   32.05,
+   19.4
+  ],
+  "E2.F.DSP-3.exit": [
+   32.05,
+   17.5
+  ],
+  "E2.F.DSP-3.approach": [
+   32.05,
+   17.5
+  ],
+  "E2.F.WAIT-NE-1.exit": [
+   32.05,
+   19.4
+  ],
+  "E2.F.WAIT-NE-1.approach": [
+   32.05,
+   19.4
+  ],
+  "E2.F.WAIT-NE-2.exit": [
+   32.05,
+   19.4
+  ],
+  "E2.F.WAIT-NE-2.approach": [
+   32.05,
+   19.4
+  ],
+  "E2.R.start": [
+   30.55,
+   19.4
+  ],
+  "E2.R.end": [
+   30.55,
+   15.6
+  ],
+  "E2.R.DSP-3.exit": [
+   30.55,
+   17.5
+  ],
+  "E2.R.DSP-3.approach": [
+   30.55,
+   17.5
+  ],
+  "E2.R.WAIT-NE-1.exit": [
+   30.55,
+   19.4
+  ],
+  "E2.R.WAIT-NE-1.approach": [
+   30.55,
+   19.4
+  ],
+  "E2.R.WAIT-NE-2.exit": [
+   30.55,
+   19.4
+  ],
+  "E2.R.WAIT-NE-2.approach": [
+   30.55,
+   19.4
+  ],
+  "N1.F.start": [
+   9.3,
+   20.15
+  ],
+  "N1.F.end": [
+   10.7,
+   20.15
+  ],
+  "N1.R.start": [
+   10.7,
+   21.65
+  ],
+  "N1.R.end": [
+   9.3,
+   21.65
+  ],
+  "N2.F.start": [
+   13.7,
+   20.15
+  ],
+  "N2.F.end": [
+   15.7,
+   20.15
+  ],
+  "N2.F.PNP-1.exit": [
+   13.7,
+   20.15
+  ],
+  "N2.F.PNP-1.approach": [
+   13.7,
+   20.15
+  ],
+  "N2.F.PNP-2.exit": [
+   15.7,
+   20.15
+  ],
+  "N2.F.PNP-2.approach": [
+   15.7,
+   20.15
+  ],
+  "N2.R.start": [
+   15.7,
+   21.65
+  ],
+  "N2.R.end": [
+   13.7,
+   21.65
+  ],
+  "N2.R.PNP-1.exit": [
+   13.7,
+   21.65
+  ],
+  "N2.R.PNP-1.approach": [
+   13.7,
+   21.65
+  ],
+  "N2.R.PNP-2.exit": [
+   15.7,
+   21.65
+  ],
+  "N2.R.PNP-2.approach": [
+   15.7,
+   21.65
+  ],
+  "N3.F.start": [
+   18.7,
+   20.15
+  ],
+  "N3.F.end": [
+   20.7,
+   20.15
+  ],
+  "N3.R.start": [
+   20.7,
+   21.65
+  ],
+  "N3.R.end": [
+   18.7,
+   21.65
+  ],
+  "N4.F.start": [
+   23.7,
+   20.15
+  ],
+  "N4.F.end": [
+   25.7,
+   20.15
+  ],
+  "N4.F.QA-1.exit": [
+   23.7,
+   20.15
+  ],
+  "N4.F.QA-1.approach": [
+   23.7,
+   20.15
+  ],
+  "N4.F.QA-2.exit": [
+   25.7,
+   20.15
+  ],
+  "N4.F.QA-2.approach": [
+   25.7,
+   20.15
+  ],
+  "N4.R.start": [
+   25.7,
+   21.65
+  ],
+  "N4.R.end": [
+   23.7,
+   21.65
+  ],
+  "N4.R.QA-1.exit": [
+   23.7,
+   21.65
+  ],
+  "N4.R.QA-1.approach": [
+   23.7,
+   21.65
+  ],
+  "N4.R.QA-2.exit": [
+   25.7,
+   21.65
+  ],
+  "N4.R.QA-2.approach": [
+   25.7,
+   21.65
+  ],
+  "N5.F.start": [
+   28.635,
+   20.15
+  ],
+  "N5.F.end": [
+   29.865,
+   20.15
+  ],
+  "N5.R.start": [
+   29.865,
+   21.65
+  ],
+  "N5.R.end": [
+   28.635,
+   21.65
+  ],
+  "W1.F.start": [
+   8.55,
+   8.8
+  ],
+  "W1.F.end": [
+   8.55,
+   12.6
+  ],
+  "W1.F.RCV-1.exit": [
+   8.55,
+   11.2
+  ],
+  "W1.F.RCV-1.approach": [
+   8.55,
+   11.2
+  ],
+  "W1.F.RCV-2.exit": [
+   8.55,
+   12.6
+  ],
+  "W1.F.RCV-2.approach": [
+   8.55,
+   12.6
+  ],
+  "W1.R.start": [
+   7.05,
+   12.6
+  ],
+  "W1.R.end": [
+   7.05,
+   8.8
+  ],
+  "W1.R.RCV-1.exit": [
+   7.05,
+   11.2
+  ],
+  "W1.R.RCV-1.approach": [
+   7.05,
+   11.2
+  ],
+  "W1.R.RCV-2.exit": [
+   7.05,
+   12.6
+  ],
+  "W1.R.RCV-2.approach": [
+   7.05,
+   12.6
+  ],
+  "W2.F.start": [
+   8.55,
+   15.6
+  ],
+  "W2.F.end": [
+   8.55,
+   19.4
+  ],
+  "W2.F.RCV-3.exit": [
+   8.55,
+   16.7
+  ],
+  "W2.F.RCV-3.approach": [
+   8.55,
+   16.7
+  ],
+  "W2.F.RCV-4.exit": [
+   8.55,
+   18.3
+  ],
+  "W2.F.RCV-4.approach": [
+   8.55,
+   18.3
+  ],
+  "W2.F.WAIT-NW-1.exit": [
+   8.55,
+   19.4
+  ],
+  "W2.F.WAIT-NW-1.approach": [
+   8.55,
+   19.4
+  ],
+  "W2.F.WAIT-NW-2.exit": [
+   8.55,
+   19.4
+  ],
+  "W2.F.WAIT-NW-2.approach": [
+   8.55,
+   19.4
+  ],
+  "W2.R.start": [
+   7.05,
+   19.4
+  ],
+  "W2.R.end": [
+   7.05,
+   15.6
+  ],
+  "W2.R.RCV-3.exit": [
+   7.05,
+   16.7
+  ],
+  "W2.R.RCV-3.approach": [
+   7.05,
+   16.7
+  ],
+  "W2.R.RCV-4.exit": [
+   7.05,
+   18.3
+  ],
+  "W2.R.RCV-4.approach": [
+   7.05,
+   18.3
+  ],
+  "W2.R.WAIT-NW-1.exit": [
+   7.05,
+   19.4
+  ],
+  "W2.R.WAIT-NW-1.approach": [
+   7.05,
+   19.4
+  ],
+  "W2.R.WAIT-NW-2.exit": [
+   7.05,
+   19.4
+  ],
+  "W2.R.WAIT-NW-2.approach": [
+   7.05,
+   19.4
+  ],
+  "X1.F.start": [
+   9.3,
+   13.45
+  ],
+  "X1.F.end": [
+   10.7,
+   13.45
+  ],
+  "X1.R.start": [
+   10.7,
+   14.75
+  ],
+  "X1.R.end": [
+   9.3,
+   14.75
+  ],
+  "X2.F.start": [
+   13.7,
+   13.45
+  ],
+  "X2.F.end": [
+   15.7,
+   13.45
+  ],
+  "X2.R.start": [
+   15.7,
+   14.75
+  ],
+  "X2.R.end": [
+   13.7,
+   14.75
+  ],
+  "X3.F.start": [
+   18.7,
+   13.45
+  ],
+  "X3.F.end": [
+   20.7,
+   13.45
+  ],
+  "X3.R.start": [
+   20.7,
+   14.75
+  ],
+  "X3.R.end": [
+   18.7,
+   14.75
+  ],
+  "X4.F.start": [
+   23.7,
+   13.45
+  ],
+  "X4.F.end": [
+   25.7,
+   13.45
+  ],
+  "X4.R.start": [
+   25.7,
+   14.75
+  ],
+  "X4.R.end": [
+   23.7,
+   14.75
+  ],
+  "X5.F.start": [
+   28.635,
+   13.45
+  ],
+  "X5.F.end": [
+   29.865,
+   13.45
+  ],
+  "X5.R.start": [
+   29.865,
+   14.75
+  ],
+  "X5.R.end": [
+   28.635,
+   14.75
+  ],
+  "A1S.F.start": [
+   12.2,
+   8.8
+  ],
+  "A1S.F.end": [
+   12.2,
+   12.6
+  ],
+  "A1S.F.STO-A1E.exit": [
+   12.2,
+   9.95
+  ],
+  "A1S.F.STO-A1E.approach": [
+   12.2,
+   9.95
+  ],
+  "A1S.F.STO-B1W.exit": [
+   12.2,
+   11.85
+  ],
+  "A1S.F.STO-B1W.approach": [
+   12.2,
+   11.85
+  ],
+  "A1N.F.start": [
+   12.2,
+   15.6
+  ],
+  "A1N.F.end": [
+   12.2,
+   19.4
+  ],
+  "A1N.F.STO-A2E.exit": [
+   12.2,
+   16.35
+  ],
+  "A1N.F.STO-A2E.approach": [
+   12.2,
+   16.35
+  ],
+  "A1N.F.STO-B2W.exit": [
+   12.2,
+   18.25
+  ],
+  "A1N.F.STO-B2W.approach": [
+   12.2,
+   18.25
+  ],
+  "A2N.F.start": [
+   17.2,
+   19.4
+  ],
+  "A2N.F.end": [
+   17.2,
+   15.6
+  ],
+  "A2N.F.STO-B2E.exit": [
+   17.2,
+   16.35
+  ],
+  "A2N.F.STO-B2E.approach": [
+   17.2,
+   16.35
+  ],
+  "A2N.F.STO-C2W.exit": [
+   17.2,
+   18.25
+  ],
+  "A2N.F.STO-C2W.approach": [
+   17.2,
+   18.25
+  ],
+  "A2S.F.start": [
+   17.2,
+   12.6
+  ],
+  "A2S.F.end": [
+   17.2,
+   8.8
+  ],
+  "A2S.F.STO-B1E.exit": [
+   17.2,
+   9.95
+  ],
+  "A2S.F.STO-B1E.approach": [
+   17.2,
+   9.95
+  ],
+  "A2S.F.STO-C1W.exit": [
+   17.2,
+   11.85
+  ],
+  "A2S.F.STO-C1W.approach": [
+   17.2,
+   11.85
+  ],
+  "A3S.F.start": [
+   22.2,
+   8.8
+  ],
+  "A3S.F.end": [
+   22.2,
+   12.6
+  ],
+  "A3S.F.STO-C1E.exit": [
+   22.2,
+   9.95
+  ],
+  "A3S.F.STO-C1E.approach": [
+   22.2,
+   9.95
+  ],
+  "A3S.F.STO-D1W.exit": [
+   22.2,
+   11.85
+  ],
+  "A3S.F.STO-D1W.approach": [
+   22.2,
+   11.85
+  ],
+  "A3N.F.start": [
+   22.2,
+   15.6
+  ],
+  "A3N.F.end": [
+   22.2,
+   19.4
+  ],
+  "A3N.F.STO-C2E.exit": [
+   22.2,
+   16.35
+  ],
+  "A3N.F.STO-C2E.approach": [
+   22.2,
+   16.35
+  ],
+  "A3N.F.STO-D2W.exit": [
+   22.2,
+   18.25
+  ],
+  "A3N.F.STO-D2W.approach": [
+   22.2,
+   18.25
+  ],
+  "A4N.F.start": [
+   27.2,
+   19.4
+  ],
+  "A4N.F.end": [
+   27.2,
+   15.6
+  ],
+  "A4N.F.STO-D2E.exit": [
+   27.2,
+   16.35
+  ],
+  "A4N.F.STO-D2E.approach": [
+   27.2,
+   16.35
+  ],
+  "A4N.F.STO-E2W.exit": [
+   27.2,
+   18.25
+  ],
+  "A4N.F.STO-E2W.approach": [
+   27.2,
+   18.25
+  ],
+  "A4S.F.start": [
+   27.2,
+   12.6
+  ],
+  "A4S.F.end": [
+   27.2,
+   8.8
+  ],
+  "A4S.F.STO-D1E.exit": [
+   27.2,
+   9.95
+  ],
+  "A4S.F.STO-D1E.approach": [
+   27.2,
+   9.95
+  ],
+  "A4S.F.STO-E1W.exit": [
+   27.2,
+   11.85
+  ],
+  "A4S.F.STO-E1W.approach": [
+   27.2,
+   11.85
+  ],
+  "APR-1.F.start": [
+   1.0,
+   3.55
+  ],
+  "APR-1.F.end": [
+   6.3,
+   3.55
+  ],
+  "APR-1.F.CHG-01.exit": [
+   1.6,
+   3.55
+  ],
+  "APR-1.F.CHG-01.approach": [
+   1.6,
+   3.55
+  ],
+  "APR-1.F.CHG-02.exit": [
+   3.5,
+   3.55
+  ],
+  "APR-1.F.CHG-02.approach": [
+   3.5,
+   3.55
+  ],
+  "APR-1.F.CHG-03.exit": [
+   5.4,
+   3.55
+  ],
+  "APR-1.F.CHG-03.approach": [
+   5.4,
+   3.55
+  ],
+  "APR-1.F.CHG-04.exit": [
+   6.3,
+   3.55
+  ],
+  "APR-1.F.CHG-04.approach": [
+   6.3,
+   3.55
+  ],
+  "APR-1.R.start": [
+   6.3,
+   4.85
+  ],
+  "APR-1.R.end": [
+   1.0,
+   4.85
+  ],
+  "APR-1.R.CHG-01.exit": [
+   1.6,
+   4.85
+  ],
+  "APR-1.R.CHG-01.approach": [
+   1.6,
+   4.85
+  ],
+  "APR-1.R.CHG-02.exit": [
+   3.5,
+   4.85
+  ],
+  "APR-1.R.CHG-02.approach": [
+   3.5,
+   4.85
+  ],
+  "APR-1.R.CHG-03.exit": [
+   5.4,
+   4.85
+  ],
+  "APR-1.R.CHG-03.approach": [
+   5.4,
+   4.85
+  ],
+  "APR-1.R.CHG-04.exit": [
+   6.3,
+   4.85
+  ],
+  "APR-1.R.CHG-04.approach": [
+   6.3,
+   4.85
+  ],
+  "APR-2.F.start": [
+   9.3,
+   3.55
+  ],
+  "APR-2.F.end": [
+   10.7,
+   3.55
+  ],
+  "APR-2.F.CHG-05.exit": [
+   9.3,
+   3.55
+  ],
+  "APR-2.F.CHG-05.approach": [
+   9.3,
+   3.55
+  ],
+  "APR-2.F.CHG-06.exit": [
+   10.7,
+   3.55
+  ],
+  "APR-2.F.CHG-06.approach": [
+   10.7,
+   3.55
+  ],
+  "APR-2.R.start": [
+   10.7,
+   4.85
+  ],
+  "APR-2.R.end": [
+   9.3,
+   4.85
+  ],
+  "APR-2.R.CHG-05.exit": [
+   9.3,
+   4.85
+  ],
+  "APR-2.R.CHG-05.approach": [
+   9.3,
+   4.85
+  ],
+  "APR-2.R.CHG-06.exit": [
+   10.7,
+   4.85
+  ],
+  "APR-2.R.CHG-06.approach": [
+   10.7,
+   4.85
+  ],
+  "APR-3.F.start": [
+   13.39,
+   3.55
+  ],
+  "APR-3.F.end": [
+   15.6,
+   3.55
+  ],
+  "APR-3.F.CHG-07.exit": [
+   13.39,
+   3.55
+  ],
+  "APR-3.F.CHG-07.approach": [
+   13.39,
+   3.55
+  ],
+  "APR-3.F.CHG-08.exit": [
+   14.9,
+   3.55
+  ],
+  "APR-3.F.CHG-08.approach": [
+   14.9,
+   3.55
+  ],
+  "APR-3.R.start": [
+   15.6,
+   4.85
+  ],
+  "APR-3.R.end": [
+   13.39,
+   4.85
+  ],
+  "APR-3.R.CHG-07.exit": [
+   13.39,
+   4.85
+  ],
+  "APR-3.R.CHG-07.approach": [
+   13.39,
+   4.85
+  ],
+  "APR-3.R.CHG-08.exit": [
+   14.9,
+   4.85
+  ],
+  "APR-3.R.CHG-08.approach": [
+   14.9,
+   4.85
+  ],
+  "GATE-A.F.start": [
+   8.4,
+   5.285
+  ],
+  "GATE-A.F.end": [
+   8.4,
+   6.215
+  ],
+  "GATE-A.R.start": [
+   7.2,
+   6.215
+  ],
+  "GATE-A.R.end": [
+   7.2,
+   5.285
+  ],
+  "GATE-B.F.start": [
+   12.8,
+   5.285
+  ],
+  "GATE-B.F.end": [
+   12.8,
+   6.215
+  ],
+  "GATE-B.R.start": [
+   11.6,
+   6.215
+  ],
+  "GATE-B.R.end": [
+   11.6,
+   5.285
+  ],
+  "CHG-01.approach": [
+   1.6,
+   2.6
+  ],
+  "CHG-01.work": [
+   1.6,
+   0.8
+  ],
+  "CHG-01.exit": [
+   1.6,
+   2.6
+  ],
+  "CHG-02.approach": [
+   3.5,
+   2.6
+  ],
+  "CHG-02.work": [
+   3.5,
+   0.8
+  ],
+  "CHG-02.exit": [
+   3.5,
+   2.6
+  ],
+  "CHG-03.approach": [
+   5.4,
+   2.6
+  ],
+  "CHG-03.work": [
+   5.4,
+   0.8
+  ],
+  "CHG-03.exit": [
+   5.4,
+   2.6
+  ],
+  "CHG-04.approach": [
+   7.3,
+   2.6
+  ],
+  "CHG-04.work": [
+   7.3,
+   0.8
+  ],
+  "CHG-04.exit": [
+   7.3,
+   2.6
+  ],
+  "CHG-05.approach": [
+   9.2,
+   2.6
+  ],
+  "CHG-05.work": [
+   9.2,
+   0.8
+  ],
+  "CHG-05.exit": [
+   9.2,
+   2.6
+  ],
+  "CHG-06.approach": [
+   11.1,
+   2.6
+  ],
+  "CHG-06.work": [
+   11.1,
+   0.8
+  ],
+  "CHG-06.exit": [
+   11.1,
+   2.6
+  ],
+  "CHG-07.approach": [
+   13.0,
+   2.6
+  ],
+  "CHG-07.work": [
+   13.0,
+   0.8
+  ],
+  "CHG-07.exit": [
+   13.0,
+   2.6
+  ],
+  "CHG-08.approach": [
+   14.9,
+   2.6
+  ],
+  "CHG-08.work": [
+   14.9,
+   0.8
+  ],
+  "CHG-08.exit": [
+   14.9,
+   2.6
+  ],
+  "RCV-1.approach": [
+   5.0,
+   11.2
+  ],
+  "RCV-1.work": [
+   4.05,
+   11.2
+  ],
+  "RCV-1.exit": [
+   5.0,
+   11.2
+  ],
+  "RCV-2.approach": [
+   5.0,
+   12.8
+  ],
+  "RCV-2.work": [
+   4.05,
+   12.8
+  ],
+  "RCV-2.exit": [
+   5.0,
+   12.8
+  ],
+  "RCV-3.approach": [
+   5.0,
+   16.7
+  ],
+  "RCV-3.work": [
+   4.05,
+   16.7
+  ],
+  "RCV-3.exit": [
+   5.0,
+   16.7
+  ],
+  "RCV-4.approach": [
+   5.0,
+   18.3
+  ],
+  "RCV-4.work": [
+   4.05,
+   18.3
+  ],
+  "RCV-4.exit": [
+   5.0,
+   18.3
+  ],
+  "STO-A1E.approach": [
+   12.2,
+   9.95
+  ],
+  "STO-A1E.work": [
+   11.45,
+   9.95
+  ],
+  "STO-A1E.exit": [
+   12.2,
+   9.95
+  ],
+  "STO-B1W.approach": [
+   12.2,
+   11.85
+  ],
+  "STO-B1W.work": [
+   12.95,
+   11.85
+  ],
+  "STO-B1W.exit": [
+   12.2,
+   11.85
+  ],
+  "STO-A2E.approach": [
+   12.2,
+   16.35
+  ],
+  "STO-A2E.work": [
+   11.45,
+   16.35
+  ],
+  "STO-A2E.exit": [
+   12.2,
+   16.35
+  ],
+  "STO-B2W.approach": [
+   12.2,
+   18.25
+  ],
+  "STO-B2W.work": [
+   12.95,
+   18.25
+  ],
+  "STO-B2W.exit": [
+   12.2,
+   18.25
+  ],
+  "STO-B1E.approach": [
+   17.2,
+   9.95
+  ],
+  "STO-B1E.work": [
+   16.45,
+   9.95
+  ],
+  "STO-B1E.exit": [
+   17.2,
+   9.95
+  ],
+  "STO-C1W.approach": [
+   17.2,
+   11.85
+  ],
+  "STO-C1W.work": [
+   17.95,
+   11.85
+  ],
+  "STO-C1W.exit": [
+   17.2,
+   11.85
+  ],
+  "STO-B2E.approach": [
+   17.2,
+   16.35
+  ],
+  "STO-B2E.work": [
+   16.45,
+   16.35
+  ],
+  "STO-B2E.exit": [
+   17.2,
+   16.35
+  ],
+  "STO-C2W.approach": [
+   17.2,
+   18.25
+  ],
+  "STO-C2W.work": [
+   17.95,
+   18.25
+  ],
+  "STO-C2W.exit": [
+   17.2,
+   18.25
+  ],
+  "STO-C1E.approach": [
+   22.2,
+   9.95
+  ],
+  "STO-C1E.work": [
+   21.45,
+   9.95
+  ],
+  "STO-C1E.exit": [
+   22.2,
+   9.95
+  ],
+  "STO-D1W.approach": [
+   22.2,
+   11.85
+  ],
+  "STO-D1W.work": [
+   22.95,
+   11.85
+  ],
+  "STO-D1W.exit": [
+   22.2,
+   11.85
+  ],
+  "STO-C2E.approach": [
+   22.2,
+   16.35
+  ],
+  "STO-C2E.work": [
+   21.45,
+   16.35
+  ],
+  "STO-C2E.exit": [
+   22.2,
+   16.35
+  ],
+  "STO-D2W.approach": [
+   22.2,
+   18.25
+  ],
+  "STO-D2W.work": [
+   22.95,
+   18.25
+  ],
+  "STO-D2W.exit": [
+   22.2,
+   18.25
+  ],
+  "STO-D1E.approach": [
+   27.2,
+   9.95
+  ],
+  "STO-D1E.work": [
+   26.45,
+   9.95
+  ],
+  "STO-D1E.exit": [
+   27.2,
+   9.95
+  ],
+  "STO-E1W.approach": [
+   27.2,
+   11.85
+  ],
+  "STO-E1W.work": [
+   27.95,
+   11.85
+  ],
+  "STO-E1W.exit": [
+   27.2,
+   11.85
+  ],
+  "STO-D2E.approach": [
+   27.2,
+   16.35
+  ],
+  "STO-D2E.work": [
+   26.45,
+   16.35
+  ],
+  "STO-D2E.exit": [
+   27.2,
+   16.35
+  ],
+  "STO-E2W.approach": [
+   27.2,
+   18.25
+  ],
+  "STO-E2W.work": [
+   27.95,
+   18.25
+  ],
+  "STO-E2W.exit": [
+   27.2,
+   18.25
+  ],
+  "TRN-1.approach": [
+   22.9,
+   4.2
+  ],
+  "TRN-1.work": [
+   22.9,
+   3.25
+  ],
+  "TRN-1.exit": [
+   22.9,
+   4.2
+  ],
+  "TRN-2.approach": [
+   25.8,
+   4.2
+  ],
+  "TRN-2.work": [
+   25.8,
+   3.25
+  ],
+  "TRN-2.exit": [
+   25.8,
+   4.2
+  ],
+  "TRN-3.approach": [
+   28.7,
+   4.2
+  ],
+  "TRN-3.work": [
+   28.7,
+   3.25
+  ],
+  "TRN-3.exit": [
+   28.7,
+   4.2
+  ],
+  "PNP-1.approach": [
+   12.6,
+   23.75
+  ],
+  "PNP-1.work": [
+   12.6,
+   24.45
+  ],
+  "PNP-1.exit": [
+   12.6,
+   23.75
+  ],
+  "PNP-2.approach": [
+   17.2,
+   23.75
+  ],
+  "PNP-2.work": [
+   17.2,
+   24.45
+  ],
+  "PNP-2.exit": [
+   17.2,
+   23.75
+  ],
+  "QA-1.approach": [
+   23.6,
+   23.75
+  ],
+  "QA-1.work": [
+   23.6,
+   24.45
+  ],
+  "QA-1.exit": [
+   23.6,
+   23.75
+  ],
+  "QA-2.approach": [
+   26.8,
+   23.75
+  ],
+  "QA-2.work": [
+   26.8,
+   24.45
+  ],
+  "QA-2.exit": [
+   26.8,
+   23.75
+  ],
+  "DSP-1.approach": [
+   34.7,
+   9.9
+  ],
+  "DSP-1.work": [
+   35.75,
+   9.9
+  ],
+  "DSP-1.exit": [
+   34.7,
+   9.9
+  ],
+  "DSP-2.approach": [
+   34.7,
+   13.7
+  ],
+  "DSP-2.work": [
+   35.75,
+   13.7
+  ],
+  "DSP-2.exit": [
+   34.7,
+   13.7
+  ],
+  "DSP-3.approach": [
+   34.7,
+   17.5
+  ],
+  "DSP-3.work": [
+   35.75,
+   17.5
+  ],
+  "DSP-3.exit": [
+   34.7,
+   17.5
+  ],
+  "WAIT-S-1.approach": [
+   18.2,
+   4.9
+  ],
+  "WAIT-S-1.exit": [
+   18.2,
+   4.9
+  ],
+  "WAIT-S-2.approach": [
+   19.8,
+   4.9
+  ],
+  "WAIT-S-2.exit": [
+   19.8,
+   4.9
+  ],
+  "WAIT-NW-1.approach": [
+   5.2,
+   21.1
+  ],
+  "WAIT-NW-1.exit": [
+   5.2,
+   21.1
+  ],
+  "WAIT-NW-2.approach": [
+   5.2,
+   22.7
+  ],
+  "WAIT-NW-2.exit": [
+   5.2,
+   22.7
+  ],
+  "WAIT-NE-1.approach": [
+   34.0,
+   21.1
+  ],
+  "WAIT-NE-1.exit": [
+   34.0,
+   21.1
+  ],
+  "WAIT-NE-2.approach": [
+   34.0,
+   22.7
+  ],
+  "WAIT-NE-2.exit": [
+   34.0,
+   22.7
+  ],
+  "WAIT-SE-1.approach": [
+   34.0,
+   5.2
+  ],
+  "WAIT-SE-1.exit": [
+   34.0,
+   5.2
+  ],
+  "WAIT-SE-2.approach": [
+   34.0,
+   6.8
+  ],
+  "WAIT-SE-2.exit": [
+   34.0,
+   6.8
+  ]
+ },
+ "edges": [
+  {
+   "from": "S1.F.start",
+   "to": "S1.F.end",
+   "kind": "lane",
+   "road": "S1",
+   "length": 1.4
+  },
+  {
+   "from": "S1.R.start",
+   "to": "S1.R.end",
+   "kind": "lane",
+   "road": "S1",
+   "length": 1.4
+  },
+  {
+   "from": "S2.F.start",
+   "to": "S2.F.end",
+   "kind": "lane",
+   "road": "S2",
+   "length": 2.0
+  },
+  {
+   "from": "S2.R.start",
+   "to": "S2.R.end",
+   "kind": "lane",
+   "road": "S2",
+   "length": 2.0
+  },
+  {
+   "from": "S3.F.start",
+   "to": "S3.F.WAIT-S-1.exit",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S3.F.WAIT-S-1.exit",
+   "to": "S3.F.WAIT-S-1.approach",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S3.F.WAIT-S-1.approach",
+   "to": "S3.F.WAIT-S-2.exit",
+   "kind": "lane",
+   "road": "S3",
+   "length": 1.1
+  },
+  {
+   "from": "S3.F.WAIT-S-2.exit",
+   "to": "S3.F.WAIT-S-2.approach",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S3.F.WAIT-S-2.approach",
+   "to": "S3.F.end",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.9
+  },
+  {
+   "from": "S3.R.start",
+   "to": "S3.R.WAIT-S-2.exit",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.9
+  },
+  {
+   "from": "S3.R.WAIT-S-2.exit",
+   "to": "S3.R.WAIT-S-2.approach",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S3.R.WAIT-S-2.approach",
+   "to": "S3.R.WAIT-S-1.exit",
+   "kind": "lane",
+   "road": "S3",
+   "length": 1.1
+  },
+  {
+   "from": "S3.R.WAIT-S-1.exit",
+   "to": "S3.R.WAIT-S-1.approach",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S3.R.WAIT-S-1.approach",
+   "to": "S3.R.end",
+   "kind": "lane",
+   "road": "S3",
+   "length": 0.0
+  },
+  {
+   "from": "S4.F.start",
+   "to": "S4.F.TRN-1.exit",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.F.TRN-1.exit",
+   "to": "S4.F.TRN-1.approach",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.F.TRN-1.approach",
+   "to": "S4.F.TRN-2.exit",
+   "kind": "lane",
+   "road": "S4",
+   "length": 2.0
+  },
+  {
+   "from": "S4.F.TRN-2.exit",
+   "to": "S4.F.TRN-2.approach",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.F.TRN-2.approach",
+   "to": "S4.F.end",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.R.start",
+   "to": "S4.R.TRN-2.exit",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.R.TRN-2.exit",
+   "to": "S4.R.TRN-2.approach",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.R.TRN-2.approach",
+   "to": "S4.R.TRN-1.exit",
+   "kind": "lane",
+   "road": "S4",
+   "length": 2.0
+  },
+  {
+   "from": "S4.R.TRN-1.exit",
+   "to": "S4.R.TRN-1.approach",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S4.R.TRN-1.approach",
+   "to": "S4.R.end",
+   "kind": "lane",
+   "road": "S4",
+   "length": 0.0
+  },
+  {
+   "from": "S5.F.start",
+   "to": "S5.F.TRN-3.exit",
+   "kind": "lane",
+   "road": "S5",
+   "length": 0.065
+  },
+  {
+   "from": "S5.F.TRN-3.exit",
+   "to": "S5.F.TRN-3.approach",
+   "kind": "lane",
+   "road": "S5",
+   "length": 0.0
+  },
+  {
+   "from": "S5.F.TRN-3.approach",
+   "to": "S5.F.end",
+   "kind": "lane",
+   "road": "S5",
+   "length": 1.165
+  },
+  {
+   "from": "S5.R.start",
+   "to": "S5.R.TRN-3.exit",
+   "kind": "lane",
+   "road": "S5",
+   "length": 1.165
+  },
+  {
+   "from": "S5.R.TRN-3.exit",
+   "to": "S5.R.TRN-3.approach",
+   "kind": "lane",
+   "road": "S5",
+   "length": 0.0
+  },
+  {
+   "from": "S5.R.TRN-3.approach",
+   "to": "S5.R.end",
+   "kind": "lane",
+   "road": "S5",
+   "length": 0.065
+  },
+  {
+   "from": "E1.F.start",
+   "to": "E1.F.WAIT-SE-1.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.WAIT-SE-1.exit",
+   "to": "E1.F.WAIT-SE-2.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.WAIT-SE-2.exit",
+   "to": "E1.F.WAIT-SE-1.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.WAIT-SE-1.approach",
+   "to": "E1.F.WAIT-SE-2.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.WAIT-SE-2.approach",
+   "to": "E1.F.DSP-1.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 1.1
+  },
+  {
+   "from": "E1.F.DSP-1.exit",
+   "to": "E1.F.DSP-1.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.DSP-1.approach",
+   "to": "E1.F.DSP-2.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 2.7
+  },
+  {
+   "from": "E1.F.DSP-2.exit",
+   "to": "E1.F.DSP-2.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.F.DSP-2.approach",
+   "to": "E1.F.end",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.start",
+   "to": "E1.R.DSP-2.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.DSP-2.exit",
+   "to": "E1.R.DSP-2.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.DSP-2.approach",
+   "to": "E1.R.DSP-1.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 2.7
+  },
+  {
+   "from": "E1.R.DSP-1.exit",
+   "to": "E1.R.DSP-1.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.DSP-1.approach",
+   "to": "E1.R.WAIT-SE-1.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 1.1
+  },
+  {
+   "from": "E1.R.WAIT-SE-1.exit",
+   "to": "E1.R.WAIT-SE-2.exit",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.WAIT-SE-2.exit",
+   "to": "E1.R.WAIT-SE-1.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.WAIT-SE-1.approach",
+   "to": "E1.R.WAIT-SE-2.approach",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E1.R.WAIT-SE-2.approach",
+   "to": "E1.R.end",
+   "kind": "lane",
+   "road": "E1",
+   "length": 0.0
+  },
+  {
+   "from": "E2.F.start",
+   "to": "E2.F.DSP-3.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 1.9
+  },
+  {
+   "from": "E2.F.DSP-3.exit",
+   "to": "E2.F.DSP-3.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.F.DSP-3.approach",
+   "to": "E2.F.WAIT-NE-1.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 1.9
+  },
+  {
+   "from": "E2.F.WAIT-NE-1.exit",
+   "to": "E2.F.WAIT-NE-2.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.F.WAIT-NE-2.exit",
+   "to": "E2.F.WAIT-NE-1.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.F.WAIT-NE-1.approach",
+   "to": "E2.F.WAIT-NE-2.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.F.WAIT-NE-2.approach",
+   "to": "E2.F.end",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.start",
+   "to": "E2.R.WAIT-NE-1.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.WAIT-NE-1.exit",
+   "to": "E2.R.WAIT-NE-2.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.WAIT-NE-2.exit",
+   "to": "E2.R.WAIT-NE-1.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.WAIT-NE-1.approach",
+   "to": "E2.R.WAIT-NE-2.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.WAIT-NE-2.approach",
+   "to": "E2.R.DSP-3.exit",
+   "kind": "lane",
+   "road": "E2",
+   "length": 1.9
+  },
+  {
+   "from": "E2.R.DSP-3.exit",
+   "to": "E2.R.DSP-3.approach",
+   "kind": "lane",
+   "road": "E2",
+   "length": 0.0
+  },
+  {
+   "from": "E2.R.DSP-3.approach",
+   "to": "E2.R.end",
+   "kind": "lane",
+   "road": "E2",
+   "length": 1.9
+  },
+  {
+   "from": "N1.F.start",
+   "to": "N1.F.end",
+   "kind": "lane",
+   "road": "N1",
+   "length": 1.4
+  },
+  {
+   "from": "N1.R.start",
+   "to": "N1.R.end",
+   "kind": "lane",
+   "road": "N1",
+   "length": 1.4
+  },
+  {
+   "from": "N2.F.start",
+   "to": "N2.F.PNP-1.exit",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.F.PNP-1.exit",
+   "to": "N2.F.PNP-1.approach",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.F.PNP-1.approach",
+   "to": "N2.F.PNP-2.exit",
+   "kind": "lane",
+   "road": "N2",
+   "length": 2.0
+  },
+  {
+   "from": "N2.F.PNP-2.exit",
+   "to": "N2.F.PNP-2.approach",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.F.PNP-2.approach",
+   "to": "N2.F.end",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.R.start",
+   "to": "N2.R.PNP-2.exit",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.R.PNP-2.exit",
+   "to": "N2.R.PNP-2.approach",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.R.PNP-2.approach",
+   "to": "N2.R.PNP-1.exit",
+   "kind": "lane",
+   "road": "N2",
+   "length": 2.0
+  },
+  {
+   "from": "N2.R.PNP-1.exit",
+   "to": "N2.R.PNP-1.approach",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N2.R.PNP-1.approach",
+   "to": "N2.R.end",
+   "kind": "lane",
+   "road": "N2",
+   "length": 0.0
+  },
+  {
+   "from": "N3.F.start",
+   "to": "N3.F.end",
+   "kind": "lane",
+   "road": "N3",
+   "length": 2.0
+  },
+  {
+   "from": "N3.R.start",
+   "to": "N3.R.end",
+   "kind": "lane",
+   "road": "N3",
+   "length": 2.0
+  },
+  {
+   "from": "N4.F.start",
+   "to": "N4.F.QA-1.exit",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.F.QA-1.exit",
+   "to": "N4.F.QA-1.approach",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.F.QA-1.approach",
+   "to": "N4.F.QA-2.exit",
+   "kind": "lane",
+   "road": "N4",
+   "length": 2.0
+  },
+  {
+   "from": "N4.F.QA-2.exit",
+   "to": "N4.F.QA-2.approach",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.F.QA-2.approach",
+   "to": "N4.F.end",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.R.start",
+   "to": "N4.R.QA-2.exit",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.R.QA-2.exit",
+   "to": "N4.R.QA-2.approach",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.R.QA-2.approach",
+   "to": "N4.R.QA-1.exit",
+   "kind": "lane",
+   "road": "N4",
+   "length": 2.0
+  },
+  {
+   "from": "N4.R.QA-1.exit",
+   "to": "N4.R.QA-1.approach",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N4.R.QA-1.approach",
+   "to": "N4.R.end",
+   "kind": "lane",
+   "road": "N4",
+   "length": 0.0
+  },
+  {
+   "from": "N5.F.start",
+   "to": "N5.F.end",
+   "kind": "lane",
+   "road": "N5",
+   "length": 1.23
+  },
+  {
+   "from": "N5.R.start",
+   "to": "N5.R.end",
+   "kind": "lane",
+   "road": "N5",
+   "length": 1.23
+  },
+  {
+   "from": "W1.F.start",
+   "to": "W1.F.RCV-1.exit",
+   "kind": "lane",
+   "road": "W1",
+   "length": 2.4
+  },
+  {
+   "from": "W1.F.RCV-1.exit",
+   "to": "W1.F.RCV-1.approach",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.F.RCV-1.approach",
+   "to": "W1.F.RCV-2.exit",
+   "kind": "lane",
+   "road": "W1",
+   "length": 1.4
+  },
+  {
+   "from": "W1.F.RCV-2.exit",
+   "to": "W1.F.RCV-2.approach",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.F.RCV-2.approach",
+   "to": "W1.F.end",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.R.start",
+   "to": "W1.R.RCV-2.exit",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.R.RCV-2.exit",
+   "to": "W1.R.RCV-2.approach",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.R.RCV-2.approach",
+   "to": "W1.R.RCV-1.exit",
+   "kind": "lane",
+   "road": "W1",
+   "length": 1.4
+  },
+  {
+   "from": "W1.R.RCV-1.exit",
+   "to": "W1.R.RCV-1.approach",
+   "kind": "lane",
+   "road": "W1",
+   "length": 0.0
+  },
+  {
+   "from": "W1.R.RCV-1.approach",
+   "to": "W1.R.end",
+   "kind": "lane",
+   "road": "W1",
+   "length": 2.4
+  },
+  {
+   "from": "W2.F.start",
+   "to": "W2.F.RCV-3.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.1
+  },
+  {
+   "from": "W2.F.RCV-3.exit",
+   "to": "W2.F.RCV-3.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.F.RCV-3.approach",
+   "to": "W2.F.RCV-4.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.6
+  },
+  {
+   "from": "W2.F.RCV-4.exit",
+   "to": "W2.F.RCV-4.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.F.RCV-4.approach",
+   "to": "W2.F.WAIT-NW-1.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.1
+  },
+  {
+   "from": "W2.F.WAIT-NW-1.exit",
+   "to": "W2.F.WAIT-NW-2.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.F.WAIT-NW-2.exit",
+   "to": "W2.F.WAIT-NW-1.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.F.WAIT-NW-1.approach",
+   "to": "W2.F.WAIT-NW-2.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.F.WAIT-NW-2.approach",
+   "to": "W2.F.end",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.start",
+   "to": "W2.R.WAIT-NW-1.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.WAIT-NW-1.exit",
+   "to": "W2.R.WAIT-NW-2.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.WAIT-NW-2.exit",
+   "to": "W2.R.WAIT-NW-1.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.WAIT-NW-1.approach",
+   "to": "W2.R.WAIT-NW-2.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.WAIT-NW-2.approach",
+   "to": "W2.R.RCV-4.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.1
+  },
+  {
+   "from": "W2.R.RCV-4.exit",
+   "to": "W2.R.RCV-4.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.RCV-4.approach",
+   "to": "W2.R.RCV-3.exit",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.6
+  },
+  {
+   "from": "W2.R.RCV-3.exit",
+   "to": "W2.R.RCV-3.approach",
+   "kind": "lane",
+   "road": "W2",
+   "length": 0.0
+  },
+  {
+   "from": "W2.R.RCV-3.approach",
+   "to": "W2.R.end",
+   "kind": "lane",
+   "road": "W2",
+   "length": 1.1
+  },
+  {
+   "from": "X1.F.start",
+   "to": "X1.F.end",
+   "kind": "lane",
+   "road": "X1",
+   "length": 1.4
+  },
+  {
+   "from": "X1.R.start",
+   "to": "X1.R.end",
+   "kind": "lane",
+   "road": "X1",
+   "length": 1.4
+  },
+  {
+   "from": "X2.F.start",
+   "to": "X2.F.end",
+   "kind": "lane",
+   "road": "X2",
+   "length": 2.0
+  },
+  {
+   "from": "X2.R.start",
+   "to": "X2.R.end",
+   "kind": "lane",
+   "road": "X2",
+   "length": 2.0
+  },
+  {
+   "from": "X3.F.start",
+   "to": "X3.F.end",
+   "kind": "lane",
+   "road": "X3",
+   "length": 2.0
+  },
+  {
+   "from": "X3.R.start",
+   "to": "X3.R.end",
+   "kind": "lane",
+   "road": "X3",
+   "length": 2.0
+  },
+  {
+   "from": "X4.F.start",
+   "to": "X4.F.end",
+   "kind": "lane",
+   "road": "X4",
+   "length": 2.0
+  },
+  {
+   "from": "X4.R.start",
+   "to": "X4.R.end",
+   "kind": "lane",
+   "road": "X4",
+   "length": 2.0
+  },
+  {
+   "from": "X5.F.start",
+   "to": "X5.F.end",
+   "kind": "lane",
+   "road": "X5",
+   "length": 1.23
+  },
+  {
+   "from": "X5.R.start",
+   "to": "X5.R.end",
+   "kind": "lane",
+   "road": "X5",
+   "length": 1.23
+  },
+  {
+   "from": "A1S.F.start",
+   "to": "A1S.F.STO-A1E.exit",
+   "kind": "lane",
+   "road": "A1S",
+   "length": 1.15
+  },
+  {
+   "from": "A1S.F.STO-A1E.exit",
+   "to": "A1S.F.STO-A1E.approach",
+   "kind": "lane",
+   "road": "A1S",
+   "length": 0.0
+  },
+  {
+   "from": "A1S.F.STO-A1E.approach",
+   "to": "A1S.F.STO-B1W.exit",
+   "kind": "lane",
+   "road": "A1S",
+   "length": 1.9
+  },
+  {
+   "from": "A1S.F.STO-B1W.exit",
+   "to": "A1S.F.STO-B1W.approach",
+   "kind": "lane",
+   "road": "A1S",
+   "length": 0.0
+  },
+  {
+   "from": "A1S.F.STO-B1W.approach",
+   "to": "A1S.F.end",
+   "kind": "lane",
+   "road": "A1S",
+   "length": 0.75
+  },
+  {
+   "from": "A1N.F.start",
+   "to": "A1N.F.STO-A2E.exit",
+   "kind": "lane",
+   "road": "A1N",
+   "length": 0.75
+  },
+  {
+   "from": "A1N.F.STO-A2E.exit",
+   "to": "A1N.F.STO-A2E.approach",
+   "kind": "lane",
+   "road": "A1N",
+   "length": 0.0
+  },
+  {
+   "from": "A1N.F.STO-A2E.approach",
+   "to": "A1N.F.STO-B2W.exit",
+   "kind": "lane",
+   "road": "A1N",
+   "length": 1.9
+  },
+  {
+   "from": "A1N.F.STO-B2W.exit",
+   "to": "A1N.F.STO-B2W.approach",
+   "kind": "lane",
+   "road": "A1N",
+   "length": 0.0
+  },
+  {
+   "from": "A1N.F.STO-B2W.approach",
+   "to": "A1N.F.end",
+   "kind": "lane",
+   "road": "A1N",
+   "length": 1.15
+  },
+  {
+   "from": "A2N.F.start",
+   "to": "A2N.F.STO-C2W.exit",
+   "kind": "lane",
+   "road": "A2N",
+   "length": 1.15
+  },
+  {
+   "from": "A2N.F.STO-C2W.exit",
+   "to": "A2N.F.STO-C2W.approach",
+   "kind": "lane",
+   "road": "A2N",
+   "length": 0.0
+  },
+  {
+   "from": "A2N.F.STO-C2W.approach",
+   "to": "A2N.F.STO-B2E.exit",
+   "kind": "lane",
+   "road": "A2N",
+   "length": 1.9
+  },
+  {
+   "from": "A2N.F.STO-B2E.exit",
+   "to": "A2N.F.STO-B2E.approach",
+   "kind": "lane",
+   "road": "A2N",
+   "length": 0.0
+  },
+  {
+   "from": "A2N.F.STO-B2E.approach",
+   "to": "A2N.F.end",
+   "kind": "lane",
+   "road": "A2N",
+   "length": 0.75
+  },
+  {
+   "from": "A2S.F.start",
+   "to": "A2S.F.STO-C1W.exit",
+   "kind": "lane",
+   "road": "A2S",
+   "length": 0.75
+  },
+  {
+   "from": "A2S.F.STO-C1W.exit",
+   "to": "A2S.F.STO-C1W.approach",
+   "kind": "lane",
+   "road": "A2S",
+   "length": 0.0
+  },
+  {
+   "from": "A2S.F.STO-C1W.approach",
+   "to": "A2S.F.STO-B1E.exit",
+   "kind": "lane",
+   "road": "A2S",
+   "length": 1.9
+  },
+  {
+   "from": "A2S.F.STO-B1E.exit",
+   "to": "A2S.F.STO-B1E.approach",
+   "kind": "lane",
+   "road": "A2S",
+   "length": 0.0
+  },
+  {
+   "from": "A2S.F.STO-B1E.approach",
+   "to": "A2S.F.end",
+   "kind": "lane",
+   "road": "A2S",
+   "length": 1.15
+  },
+  {
+   "from": "A3S.F.start",
+   "to": "A3S.F.STO-C1E.exit",
+   "kind": "lane",
+   "road": "A3S",
+   "length": 1.15
+  },
+  {
+   "from": "A3S.F.STO-C1E.exit",
+   "to": "A3S.F.STO-C1E.approach",
+   "kind": "lane",
+   "road": "A3S",
+   "length": 0.0
+  },
+  {
+   "from": "A3S.F.STO-C1E.approach",
+   "to": "A3S.F.STO-D1W.exit",
+   "kind": "lane",
+   "road": "A3S",
+   "length": 1.9
+  },
+  {
+   "from": "A3S.F.STO-D1W.exit",
+   "to": "A3S.F.STO-D1W.approach",
+   "kind": "lane",
+   "road": "A3S",
+   "length": 0.0
+  },
+  {
+   "from": "A3S.F.STO-D1W.approach",
+   "to": "A3S.F.end",
+   "kind": "lane",
+   "road": "A3S",
+   "length": 0.75
+  },
+  {
+   "from": "A3N.F.start",
+   "to": "A3N.F.STO-C2E.exit",
+   "kind": "lane",
+   "road": "A3N",
+   "length": 0.75
+  },
+  {
+   "from": "A3N.F.STO-C2E.exit",
+   "to": "A3N.F.STO-C2E.approach",
+   "kind": "lane",
+   "road": "A3N",
+   "length": 0.0
+  },
+  {
+   "from": "A3N.F.STO-C2E.approach",
+   "to": "A3N.F.STO-D2W.exit",
+   "kind": "lane",
+   "road": "A3N",
+   "length": 1.9
+  },
+  {
+   "from": "A3N.F.STO-D2W.exit",
+   "to": "A3N.F.STO-D2W.approach",
+   "kind": "lane",
+   "road": "A3N",
+   "length": 0.0
+  },
+  {
+   "from": "A3N.F.STO-D2W.approach",
+   "to": "A3N.F.end",
+   "kind": "lane",
+   "road": "A3N",
+   "length": 1.15
+  },
+  {
+   "from": "A4N.F.start",
+   "to": "A4N.F.STO-E2W.exit",
+   "kind": "lane",
+   "road": "A4N",
+   "length": 1.15
+  },
+  {
+   "from": "A4N.F.STO-E2W.exit",
+   "to": "A4N.F.STO-E2W.approach",
+   "kind": "lane",
+   "road": "A4N",
+   "length": 0.0
+  },
+  {
+   "from": "A4N.F.STO-E2W.approach",
+   "to": "A4N.F.STO-D2E.exit",
+   "kind": "lane",
+   "road": "A4N",
+   "length": 1.9
+  },
+  {
+   "from": "A4N.F.STO-D2E.exit",
+   "to": "A4N.F.STO-D2E.approach",
+   "kind": "lane",
+   "road": "A4N",
+   "length": 0.0
+  },
+  {
+   "from": "A4N.F.STO-D2E.approach",
+   "to": "A4N.F.end",
+   "kind": "lane",
+   "road": "A4N",
+   "length": 0.75
+  },
+  {
+   "from": "A4S.F.start",
+   "to": "A4S.F.STO-E1W.exit",
+   "kind": "lane",
+   "road": "A4S",
+   "length": 0.75
+  },
+  {
+   "from": "A4S.F.STO-E1W.exit",
+   "to": "A4S.F.STO-E1W.approach",
+   "kind": "lane",
+   "road": "A4S",
+   "length": 0.0
+  },
+  {
+   "from": "A4S.F.STO-E1W.approach",
+   "to": "A4S.F.STO-D1E.exit",
+   "kind": "lane",
+   "road": "A4S",
+   "length": 1.9
+  },
+  {
+   "from": "A4S.F.STO-D1E.exit",
+   "to": "A4S.F.STO-D1E.approach",
+   "kind": "lane",
+   "road": "A4S",
+   "length": 0.0
+  },
+  {
+   "from": "A4S.F.STO-D1E.approach",
+   "to": "A4S.F.end",
+   "kind": "lane",
+   "road": "A4S",
+   "length": 1.15
+  },
+  {
+   "from": "APR-1.F.start",
+   "to": "APR-1.F.CHG-01.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.6
+  },
+  {
+   "from": "APR-1.F.CHG-01.exit",
+   "to": "APR-1.F.CHG-01.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.F.CHG-01.approach",
+   "to": "APR-1.F.CHG-02.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 1.9
+  },
+  {
+   "from": "APR-1.F.CHG-02.exit",
+   "to": "APR-1.F.CHG-02.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.F.CHG-02.approach",
+   "to": "APR-1.F.CHG-03.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 1.9
+  },
+  {
+   "from": "APR-1.F.CHG-03.exit",
+   "to": "APR-1.F.CHG-03.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.F.CHG-03.approach",
+   "to": "APR-1.F.CHG-04.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.9
+  },
+  {
+   "from": "APR-1.F.CHG-04.exit",
+   "to": "APR-1.F.CHG-04.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.F.CHG-04.approach",
+   "to": "APR-1.F.end",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.start",
+   "to": "APR-1.R.CHG-04.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.CHG-04.exit",
+   "to": "APR-1.R.CHG-04.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.CHG-04.approach",
+   "to": "APR-1.R.CHG-03.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.9
+  },
+  {
+   "from": "APR-1.R.CHG-03.exit",
+   "to": "APR-1.R.CHG-03.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.CHG-03.approach",
+   "to": "APR-1.R.CHG-02.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 1.9
+  },
+  {
+   "from": "APR-1.R.CHG-02.exit",
+   "to": "APR-1.R.CHG-02.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.CHG-02.approach",
+   "to": "APR-1.R.CHG-01.exit",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 1.9
+  },
+  {
+   "from": "APR-1.R.CHG-01.exit",
+   "to": "APR-1.R.CHG-01.approach",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.0
+  },
+  {
+   "from": "APR-1.R.CHG-01.approach",
+   "to": "APR-1.R.end",
+   "kind": "lane",
+   "road": "APR-1",
+   "length": 0.6
+  },
+  {
+   "from": "APR-2.F.start",
+   "to": "APR-2.F.CHG-05.exit",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.F.CHG-05.exit",
+   "to": "APR-2.F.CHG-05.approach",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.F.CHG-05.approach",
+   "to": "APR-2.F.CHG-06.exit",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 1.4
+  },
+  {
+   "from": "APR-2.F.CHG-06.exit",
+   "to": "APR-2.F.CHG-06.approach",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.F.CHG-06.approach",
+   "to": "APR-2.F.end",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.R.start",
+   "to": "APR-2.R.CHG-06.exit",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.R.CHG-06.exit",
+   "to": "APR-2.R.CHG-06.approach",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.R.CHG-06.approach",
+   "to": "APR-2.R.CHG-05.exit",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 1.4
+  },
+  {
+   "from": "APR-2.R.CHG-05.exit",
+   "to": "APR-2.R.CHG-05.approach",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-2.R.CHG-05.approach",
+   "to": "APR-2.R.end",
+   "kind": "lane",
+   "road": "APR-2",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.F.start",
+   "to": "APR-3.F.CHG-07.exit",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.F.CHG-07.exit",
+   "to": "APR-3.F.CHG-07.approach",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.F.CHG-07.approach",
+   "to": "APR-3.F.CHG-08.exit",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 1.51
+  },
+  {
+   "from": "APR-3.F.CHG-08.exit",
+   "to": "APR-3.F.CHG-08.approach",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.F.CHG-08.approach",
+   "to": "APR-3.F.end",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.7
+  },
+  {
+   "from": "APR-3.R.start",
+   "to": "APR-3.R.CHG-08.exit",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.7
+  },
+  {
+   "from": "APR-3.R.CHG-08.exit",
+   "to": "APR-3.R.CHG-08.approach",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.R.CHG-08.approach",
+   "to": "APR-3.R.CHG-07.exit",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 1.51
+  },
+  {
+   "from": "APR-3.R.CHG-07.exit",
+   "to": "APR-3.R.CHG-07.approach",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "APR-3.R.CHG-07.approach",
+   "to": "APR-3.R.end",
+   "kind": "lane",
+   "road": "APR-3",
+   "length": 0.0
+  },
+  {
+   "from": "GATE-A.F.start",
+   "to": "GATE-A.F.end",
+   "kind": "lane",
+   "road": "GATE-A",
+   "length": 0.93
+  },
+  {
+   "from": "GATE-A.R.start",
+   "to": "GATE-A.R.end",
+   "kind": "lane",
+   "road": "GATE-A",
+   "length": 0.93
+  },
+  {
+   "from": "GATE-B.F.start",
+   "to": "GATE-B.F.end",
+   "kind": "lane",
+   "road": "GATE-B",
+   "length": 0.93
+  },
+  {
+   "from": "GATE-B.R.start",
+   "to": "GATE-B.R.end",
+   "kind": "lane",
+   "road": "GATE-B",
+   "length": 0.93
+  },
+  {
+   "from": "CHG-01.approach",
+   "to": "CHG-01.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-01.work",
+   "to": "CHG-01.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-02.approach",
+   "to": "CHG-02.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-02.work",
+   "to": "CHG-02.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-03.approach",
+   "to": "CHG-03.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-03.work",
+   "to": "CHG-03.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-04.approach",
+   "to": "CHG-04.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-04.work",
+   "to": "CHG-04.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-05.approach",
+   "to": "CHG-05.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-05.work",
+   "to": "CHG-05.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-06.approach",
+   "to": "CHG-06.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-06.work",
+   "to": "CHG-06.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-07.approach",
+   "to": "CHG-07.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-07.work",
+   "to": "CHG-07.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-08.approach",
+   "to": "CHG-08.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "CHG-08.work",
+   "to": "CHG-08.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.8
+  },
+  {
+   "from": "RCV-1.approach",
+   "to": "RCV-1.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-1.work",
+   "to": "RCV-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-2.approach",
+   "to": "RCV-2.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-2.work",
+   "to": "RCV-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-3.approach",
+   "to": "RCV-3.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-3.work",
+   "to": "RCV-3.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-4.approach",
+   "to": "RCV-4.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "RCV-4.work",
+   "to": "RCV-4.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "STO-A1E.approach",
+   "to": "STO-A1E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-A1E.work",
+   "to": "STO-A1E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B1W.approach",
+   "to": "STO-B1W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B1W.work",
+   "to": "STO-B1W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-A2E.approach",
+   "to": "STO-A2E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-A2E.work",
+   "to": "STO-A2E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B2W.approach",
+   "to": "STO-B2W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B2W.work",
+   "to": "STO-B2W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B1E.approach",
+   "to": "STO-B1E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B1E.work",
+   "to": "STO-B1E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C1W.approach",
+   "to": "STO-C1W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C1W.work",
+   "to": "STO-C1W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B2E.approach",
+   "to": "STO-B2E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-B2E.work",
+   "to": "STO-B2E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C2W.approach",
+   "to": "STO-C2W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C2W.work",
+   "to": "STO-C2W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C1E.approach",
+   "to": "STO-C1E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C1E.work",
+   "to": "STO-C1E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D1W.approach",
+   "to": "STO-D1W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D1W.work",
+   "to": "STO-D1W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C2E.approach",
+   "to": "STO-C2E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-C2E.work",
+   "to": "STO-C2E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D2W.approach",
+   "to": "STO-D2W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D2W.work",
+   "to": "STO-D2W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D1E.approach",
+   "to": "STO-D1E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D1E.work",
+   "to": "STO-D1E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-E1W.approach",
+   "to": "STO-E1W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-E1W.work",
+   "to": "STO-E1W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D2E.approach",
+   "to": "STO-D2E.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-D2E.work",
+   "to": "STO-D2E.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-E2W.approach",
+   "to": "STO-E2W.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "STO-E2W.work",
+   "to": "STO-E2W.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.75
+  },
+  {
+   "from": "TRN-1.approach",
+   "to": "TRN-1.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "TRN-1.work",
+   "to": "TRN-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "TRN-2.approach",
+   "to": "TRN-2.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "TRN-2.work",
+   "to": "TRN-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "TRN-3.approach",
+   "to": "TRN-3.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "TRN-3.work",
+   "to": "TRN-3.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "PNP-1.approach",
+   "to": "PNP-1.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "PNP-1.work",
+   "to": "PNP-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "PNP-2.approach",
+   "to": "PNP-2.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "PNP-2.work",
+   "to": "PNP-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "QA-1.approach",
+   "to": "QA-1.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "QA-1.work",
+   "to": "QA-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "QA-2.approach",
+   "to": "QA-2.work",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "QA-2.work",
+   "to": "QA-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.7
+  },
+  {
+   "from": "DSP-1.approach",
+   "to": "DSP-1.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "DSP-1.work",
+   "to": "DSP-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "DSP-2.approach",
+   "to": "DSP-2.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "DSP-2.work",
+   "to": "DSP-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "DSP-3.approach",
+   "to": "DSP-3.work",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "DSP-3.work",
+   "to": "DSP-3.exit",
+   "kind": "service",
+   "road": null,
+   "length": 1.05
+  },
+  {
+   "from": "WAIT-S-1.approach",
+   "to": "WAIT-S-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-S-2.approach",
+   "to": "WAIT-S-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-NW-1.approach",
+   "to": "WAIT-NW-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-NW-2.approach",
+   "to": "WAIT-NW-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-NE-1.approach",
+   "to": "WAIT-NE-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-NE-2.approach",
+   "to": "WAIT-NE-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-SE-1.approach",
+   "to": "WAIT-SE-1.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-SE-2.approach",
+   "to": "WAIT-SE-2.exit",
+   "kind": "service",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "WAIT-S-1.exit",
+   "to": "S3.F.WAIT-S-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "S3.F.WAIT-S-1.approach",
+   "to": "WAIT-S-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "WAIT-S-2.exit",
+   "to": "S3.F.WAIT-S-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 1.65
+  },
+  {
+   "from": "S3.F.WAIT-S-2.approach",
+   "to": "WAIT-S-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 1.65
+  },
+  {
+   "from": "WAIT-S-1.exit",
+   "to": "S3.R.WAIT-S-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.189
+  },
+  {
+   "from": "S3.R.WAIT-S-1.approach",
+   "to": "WAIT-S-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.189
+  },
+  {
+   "from": "WAIT-S-2.exit",
+   "to": "S3.R.WAIT-S-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.15
+  },
+  {
+   "from": "S3.R.WAIT-S-2.approach",
+   "to": "WAIT-S-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.15
+  },
+  {
+   "from": "TRN-1.exit",
+   "to": "S4.F.TRN-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.482
+  },
+  {
+   "from": "S4.F.TRN-1.approach",
+   "to": "TRN-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.482
+  },
+  {
+   "from": "TRN-2.exit",
+   "to": "S4.F.TRN-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.352
+  },
+  {
+   "from": "S4.F.TRN-2.approach",
+   "to": "TRN-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.352
+  },
+  {
+   "from": "TRN-1.exit",
+   "to": "S4.R.TRN-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.932
+  },
+  {
+   "from": "S4.R.TRN-1.approach",
+   "to": "TRN-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.932
+  },
+  {
+   "from": "TRN-2.exit",
+   "to": "S4.R.TRN-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.851
+  },
+  {
+   "from": "S4.R.TRN-2.approach",
+   "to": "TRN-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.851
+  },
+  {
+   "from": "TRN-3.exit",
+   "to": "S5.F.TRN-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.35
+  },
+  {
+   "from": "S5.F.TRN-3.approach",
+   "to": "TRN-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.35
+  },
+  {
+   "from": "TRN-3.exit",
+   "to": "S5.R.TRN-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.85
+  },
+  {
+   "from": "S5.R.TRN-3.approach",
+   "to": "TRN-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.85
+  },
+  {
+   "from": "DSP-1.exit",
+   "to": "E1.F.DSP-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.65
+  },
+  {
+   "from": "E1.F.DSP-1.approach",
+   "to": "DSP-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.65
+  },
+  {
+   "from": "DSP-2.exit",
+   "to": "E1.F.DSP-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.869
+  },
+  {
+   "from": "E1.F.DSP-2.approach",
+   "to": "DSP-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.869
+  },
+  {
+   "from": "WAIT-SE-1.exit",
+   "to": "E1.F.WAIT-SE-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.094
+  },
+  {
+   "from": "E1.F.WAIT-SE-1.approach",
+   "to": "WAIT-SE-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.094
+  },
+  {
+   "from": "WAIT-SE-2.exit",
+   "to": "E1.F.WAIT-SE-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.793
+  },
+  {
+   "from": "E1.F.WAIT-SE-2.approach",
+   "to": "WAIT-SE-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.793
+  },
+  {
+   "from": "DSP-1.exit",
+   "to": "E1.R.DSP-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.15
+  },
+  {
+   "from": "E1.R.DSP-1.approach",
+   "to": "DSP-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.15
+  },
+  {
+   "from": "DSP-2.exit",
+   "to": "E1.R.DSP-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.293
+  },
+  {
+   "from": "E1.R.DSP-2.approach",
+   "to": "DSP-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.293
+  },
+  {
+   "from": "WAIT-SE-1.exit",
+   "to": "E1.R.WAIT-SE-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.986
+  },
+  {
+   "from": "E1.R.WAIT-SE-1.approach",
+   "to": "WAIT-SE-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.986
+  },
+  {
+   "from": "WAIT-SE-2.exit",
+   "to": "E1.R.WAIT-SE-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.988
+  },
+  {
+   "from": "E1.R.WAIT-SE-2.approach",
+   "to": "WAIT-SE-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.988
+  },
+  {
+   "from": "DSP-3.exit",
+   "to": "E2.F.DSP-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.65
+  },
+  {
+   "from": "E2.F.DSP-3.approach",
+   "to": "DSP-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.65
+  },
+  {
+   "from": "WAIT-NE-1.exit",
+   "to": "E2.F.WAIT-NE-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.587
+  },
+  {
+   "from": "E2.F.WAIT-NE-1.approach",
+   "to": "WAIT-NE-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.587
+  },
+  {
+   "from": "WAIT-NE-2.exit",
+   "to": "E2.F.WAIT-NE-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.833
+  },
+  {
+   "from": "E2.F.WAIT-NE-2.approach",
+   "to": "WAIT-NE-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.833
+  },
+  {
+   "from": "DSP-3.exit",
+   "to": "E2.R.DSP-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.15
+  },
+  {
+   "from": "E2.R.DSP-3.approach",
+   "to": "DSP-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.15
+  },
+  {
+   "from": "WAIT-NE-1.exit",
+   "to": "E2.R.WAIT-NE-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.846
+  },
+  {
+   "from": "E2.R.WAIT-NE-1.approach",
+   "to": "WAIT-NE-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.846
+  },
+  {
+   "from": "WAIT-NE-2.exit",
+   "to": "E2.R.WAIT-NE-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.774
+  },
+  {
+   "from": "E2.R.WAIT-NE-2.approach",
+   "to": "WAIT-NE-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.774
+  },
+  {
+   "from": "PNP-1.exit",
+   "to": "N2.F.PNP-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.764
+  },
+  {
+   "from": "N2.F.PNP-1.approach",
+   "to": "PNP-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.764
+  },
+  {
+   "from": "PNP-2.exit",
+   "to": "N2.F.PNP-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.9
+  },
+  {
+   "from": "N2.F.PNP-2.approach",
+   "to": "PNP-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.9
+  },
+  {
+   "from": "PNP-1.exit",
+   "to": "N2.R.PNP-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.371
+  },
+  {
+   "from": "N2.R.PNP-1.approach",
+   "to": "PNP-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.371
+  },
+  {
+   "from": "PNP-2.exit",
+   "to": "N2.R.PNP-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.581
+  },
+  {
+   "from": "N2.R.PNP-2.approach",
+   "to": "PNP-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.581
+  },
+  {
+   "from": "QA-1.exit",
+   "to": "N4.F.QA-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.601
+  },
+  {
+   "from": "N4.F.QA-1.approach",
+   "to": "QA-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.601
+  },
+  {
+   "from": "QA-2.exit",
+   "to": "N4.F.QA-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.764
+  },
+  {
+   "from": "N4.F.QA-2.approach",
+   "to": "QA-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.764
+  },
+  {
+   "from": "QA-1.exit",
+   "to": "N4.R.QA-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.102
+  },
+  {
+   "from": "N4.R.QA-1.approach",
+   "to": "QA-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.102
+  },
+  {
+   "from": "QA-2.exit",
+   "to": "N4.R.QA-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.371
+  },
+  {
+   "from": "N4.R.QA-2.approach",
+   "to": "QA-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.371
+  },
+  {
+   "from": "RCV-1.exit",
+   "to": "W1.F.RCV-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "W1.F.RCV-1.approach",
+   "to": "RCV-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "RCV-2.exit",
+   "to": "W1.F.RCV-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.556
+  },
+  {
+   "from": "W1.F.RCV-2.approach",
+   "to": "RCV-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.556
+  },
+  {
+   "from": "RCV-1.exit",
+   "to": "W1.R.RCV-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "W1.R.RCV-1.approach",
+   "to": "RCV-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "RCV-2.exit",
+   "to": "W1.R.RCV-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.06
+  },
+  {
+   "from": "W1.R.RCV-2.approach",
+   "to": "RCV-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.06
+  },
+  {
+   "from": "RCV-3.exit",
+   "to": "W2.F.RCV-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "W2.F.RCV-3.approach",
+   "to": "RCV-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "RCV-4.exit",
+   "to": "W2.F.RCV-4.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "W2.F.RCV-4.approach",
+   "to": "RCV-4.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.55
+  },
+  {
+   "from": "WAIT-NW-1.exit",
+   "to": "W2.F.WAIT-NW-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.757
+  },
+  {
+   "from": "W2.F.WAIT-NW-1.approach",
+   "to": "WAIT-NW-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.757
+  },
+  {
+   "from": "WAIT-NW-2.exit",
+   "to": "W2.F.WAIT-NW-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 4.702
+  },
+  {
+   "from": "W2.F.WAIT-NW-2.approach",
+   "to": "WAIT-NW-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 4.702
+  },
+  {
+   "from": "RCV-3.exit",
+   "to": "W2.R.RCV-3.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "W2.R.RCV-3.approach",
+   "to": "RCV-3.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "RCV-4.exit",
+   "to": "W2.R.RCV-4.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "W2.R.RCV-4.approach",
+   "to": "RCV-4.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.05
+  },
+  {
+   "from": "WAIT-NW-1.exit",
+   "to": "W2.R.WAIT-NW-1.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.512
+  },
+  {
+   "from": "W2.R.WAIT-NW-1.approach",
+   "to": "WAIT-NW-1.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.512
+  },
+  {
+   "from": "WAIT-NW-2.exit",
+   "to": "W2.R.WAIT-NW-2.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 3.783
+  },
+  {
+   "from": "W2.R.WAIT-NW-2.approach",
+   "to": "WAIT-NW-2.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 3.783
+  },
+  {
+   "from": "STO-A1E.exit",
+   "to": "A1S.F.STO-A1E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A1S.F.STO-A1E.approach",
+   "to": "STO-A1E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-B1W.exit",
+   "to": "A1S.F.STO-B1W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A1S.F.STO-B1W.approach",
+   "to": "STO-B1W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-A2E.exit",
+   "to": "A1N.F.STO-A2E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A1N.F.STO-A2E.approach",
+   "to": "STO-A2E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-B2W.exit",
+   "to": "A1N.F.STO-B2W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A1N.F.STO-B2W.approach",
+   "to": "STO-B2W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-B2E.exit",
+   "to": "A2N.F.STO-B2E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A2N.F.STO-B2E.approach",
+   "to": "STO-B2E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-C2W.exit",
+   "to": "A2N.F.STO-C2W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A2N.F.STO-C2W.approach",
+   "to": "STO-C2W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-B1E.exit",
+   "to": "A2S.F.STO-B1E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A2S.F.STO-B1E.approach",
+   "to": "STO-B1E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-C1W.exit",
+   "to": "A2S.F.STO-C1W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A2S.F.STO-C1W.approach",
+   "to": "STO-C1W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-C1E.exit",
+   "to": "A3S.F.STO-C1E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A3S.F.STO-C1E.approach",
+   "to": "STO-C1E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-D1W.exit",
+   "to": "A3S.F.STO-D1W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A3S.F.STO-D1W.approach",
+   "to": "STO-D1W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-C2E.exit",
+   "to": "A3N.F.STO-C2E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A3N.F.STO-C2E.approach",
+   "to": "STO-C2E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-D2W.exit",
+   "to": "A3N.F.STO-D2W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A3N.F.STO-D2W.approach",
+   "to": "STO-D2W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-D2E.exit",
+   "to": "A4N.F.STO-D2E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A4N.F.STO-D2E.approach",
+   "to": "STO-D2E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-E2W.exit",
+   "to": "A4N.F.STO-E2W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A4N.F.STO-E2W.approach",
+   "to": "STO-E2W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-D1E.exit",
+   "to": "A4S.F.STO-D1E.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A4S.F.STO-D1E.approach",
+   "to": "STO-D1E.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "STO-E1W.exit",
+   "to": "A4S.F.STO-E1W.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "A4S.F.STO-E1W.approach",
+   "to": "STO-E1W.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.0
+  },
+  {
+   "from": "CHG-01.exit",
+   "to": "APR-1.F.CHG-01.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "APR-1.F.CHG-01.approach",
+   "to": "CHG-01.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "CHG-02.exit",
+   "to": "APR-1.F.CHG-02.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "APR-1.F.CHG-02.approach",
+   "to": "CHG-02.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "CHG-03.exit",
+   "to": "APR-1.F.CHG-03.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "APR-1.F.CHG-03.approach",
+   "to": "CHG-03.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "CHG-04.exit",
+   "to": "APR-1.F.CHG-04.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 1.379
+  },
+  {
+   "from": "APR-1.F.CHG-04.approach",
+   "to": "CHG-04.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 1.379
+  },
+  {
+   "from": "CHG-01.exit",
+   "to": "APR-1.R.CHG-01.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "APR-1.R.CHG-01.approach",
+   "to": "CHG-01.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "CHG-02.exit",
+   "to": "APR-1.R.CHG-02.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "APR-1.R.CHG-02.approach",
+   "to": "CHG-02.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "CHG-03.exit",
+   "to": "APR-1.R.CHG-03.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "APR-1.R.CHG-03.approach",
+   "to": "CHG-03.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "CHG-04.exit",
+   "to": "APR-1.R.CHG-04.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.462
+  },
+  {
+   "from": "APR-1.R.CHG-04.approach",
+   "to": "CHG-04.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.462
+  },
+  {
+   "from": "CHG-05.exit",
+   "to": "APR-2.F.CHG-05.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.955
+  },
+  {
+   "from": "APR-2.F.CHG-05.approach",
+   "to": "CHG-05.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.955
+  },
+  {
+   "from": "CHG-06.exit",
+   "to": "APR-2.F.CHG-06.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 1.031
+  },
+  {
+   "from": "APR-2.F.CHG-06.approach",
+   "to": "CHG-06.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 1.031
+  },
+  {
+   "from": "CHG-05.exit",
+   "to": "APR-2.R.CHG-05.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.252
+  },
+  {
+   "from": "APR-2.R.CHG-05.approach",
+   "to": "CHG-05.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.252
+  },
+  {
+   "from": "CHG-06.exit",
+   "to": "APR-2.R.CHG-06.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.285
+  },
+  {
+   "from": "APR-2.R.CHG-06.approach",
+   "to": "CHG-06.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.285
+  },
+  {
+   "from": "CHG-07.exit",
+   "to": "APR-3.F.CHG-07.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 1.027
+  },
+  {
+   "from": "APR-3.F.CHG-07.approach",
+   "to": "CHG-07.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 1.027
+  },
+  {
+   "from": "CHG-08.exit",
+   "to": "APR-3.F.CHG-08.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "APR-3.F.CHG-08.approach",
+   "to": "CHG-08.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 0.95
+  },
+  {
+   "from": "CHG-07.exit",
+   "to": "APR-3.R.CHG-07.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.284
+  },
+  {
+   "from": "APR-3.R.CHG-07.approach",
+   "to": "CHG-07.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.284
+  },
+  {
+   "from": "CHG-08.exit",
+   "to": "APR-3.R.CHG-08.exit",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "APR-3.R.CHG-08.approach",
+   "to": "CHG-08.approach",
+   "kind": "spur",
+   "road": null,
+   "length": 2.25
+  },
+  {
+   "from": "N1.R.end",
+   "to": "W2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.182
+  },
+  {
+   "from": "W2.F.end",
+   "to": "N1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.061
+  },
+  {
+   "from": "N1.F.end",
+   "to": "N2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "N2.R.end",
+   "to": "N1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "A1N.F.end",
+   "to": "N1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "A1N.F.end",
+   "to": "N2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "N2.F.end",
+   "to": "N3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "N2.F.end",
+   "to": "A2N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "N3.R.end",
+   "to": "N2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "N3.R.end",
+   "to": "A2N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "N3.F.end",
+   "to": "N4.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "N4.R.end",
+   "to": "N3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "A3N.F.end",
+   "to": "N3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "A3N.F.end",
+   "to": "N4.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "N4.F.end",
+   "to": "N5.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "N4.F.end",
+   "to": "A4N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "N5.R.end",
+   "to": "N4.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "N5.R.end",
+   "to": "A4N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.669
+  },
+  {
+   "from": "E2.F.end",
+   "to": "N5.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.136
+  },
+  {
+   "from": "N5.F.end",
+   "to": "E2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.016
+  },
+  {
+   "from": "W1.F.end",
+   "to": "W2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "W1.F.end",
+   "to": "X1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.134
+  },
+  {
+   "from": "W2.R.end",
+   "to": "W1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "W2.R.end",
+   "to": "X1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.112
+  },
+  {
+   "from": "X1.R.end",
+   "to": "W1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.112
+  },
+  {
+   "from": "X1.R.end",
+   "to": "W2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.134
+  },
+  {
+   "from": "X1.F.end",
+   "to": "X2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X1.F.end",
+   "to": "A1N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "X2.R.end",
+   "to": "X1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X2.R.end",
+   "to": "A1N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A1S.F.end",
+   "to": "X1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "A1S.F.end",
+   "to": "X2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A1S.F.end",
+   "to": "A1N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X2.F.end",
+   "to": "X3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X2.F.end",
+   "to": "A2S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "X3.R.end",
+   "to": "X2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X3.R.end",
+   "to": "A2S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "A2N.F.end",
+   "to": "X2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A2N.F.end",
+   "to": "X3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "A2N.F.end",
+   "to": "A2S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X3.F.end",
+   "to": "X4.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X3.F.end",
+   "to": "A3N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "X4.R.end",
+   "to": "X3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X4.R.end",
+   "to": "A3N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A3S.F.end",
+   "to": "X3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.622
+  },
+  {
+   "from": "A3S.F.end",
+   "to": "X4.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A3S.F.end",
+   "to": "A3N.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "X4.F.end",
+   "to": "X5.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "X4.F.end",
+   "to": "A4S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "X5.R.end",
+   "to": "X4.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "X5.R.end",
+   "to": "A4S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.585
+  },
+  {
+   "from": "A4N.F.end",
+   "to": "X4.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.724
+  },
+  {
+   "from": "A4N.F.end",
+   "to": "X5.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.585
+  },
+  {
+   "from": "A4N.F.end",
+   "to": "A4S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "E1.F.end",
+   "to": "E2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "E1.F.end",
+   "to": "X5.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.065
+  },
+  {
+   "from": "E2.R.end",
+   "to": "E1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "E2.R.end",
+   "to": "X5.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.092
+  },
+  {
+   "from": "X5.F.end",
+   "to": "E1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.092
+  },
+  {
+   "from": "X5.F.end",
+   "to": "E2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.065
+  },
+  {
+   "from": "S1.R.end",
+   "to": "W1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.061
+  },
+  {
+   "from": "S1.R.end",
+   "to": "GATE-A.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.789
+  },
+  {
+   "from": "W1.R.end",
+   "to": "S1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.182
+  },
+  {
+   "from": "W1.R.end",
+   "to": "GATE-A.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.589
+  },
+  {
+   "from": "GATE-A.F.end",
+   "to": "S1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 0.96
+  },
+  {
+   "from": "GATE-A.F.end",
+   "to": "W1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.589
+  },
+  {
+   "from": "S1.F.end",
+   "to": "S2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "S1.F.end",
+   "to": "A1S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "S1.F.end",
+   "to": "GATE-B.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 0.96
+  },
+  {
+   "from": "S2.R.end",
+   "to": "S1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "S2.R.end",
+   "to": "A1S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "S2.R.end",
+   "to": "GATE-B.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.789
+  },
+  {
+   "from": "GATE-B.F.end",
+   "to": "S1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.789
+  },
+  {
+   "from": "GATE-B.F.end",
+   "to": "S2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 0.96
+  },
+  {
+   "from": "GATE-B.F.end",
+   "to": "A1S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.654
+  },
+  {
+   "from": "S2.F.end",
+   "to": "S3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "S3.R.end",
+   "to": "S2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "A2S.F.end",
+   "to": "S2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "A2S.F.end",
+   "to": "S3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "S3.F.end",
+   "to": "S4.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "S3.F.end",
+   "to": "A3S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.704
+  },
+  {
+   "from": "S4.R.end",
+   "to": "S3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "S4.R.end",
+   "to": "A3S.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "S4.F.end",
+   "to": "S5.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "S5.R.end",
+   "to": "S4.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.935
+  },
+  {
+   "from": "A4S.F.end",
+   "to": "S4.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.677
+  },
+  {
+   "from": "A4S.F.end",
+   "to": "S5.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.669
+  },
+  {
+   "from": "S5.F.end",
+   "to": "E1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.136
+  },
+  {
+   "from": "E1.R.end",
+   "to": "S5.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.016
+  },
+  {
+   "from": "APR-1.R.end",
+   "to": "APR-1.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.3
+  },
+  {
+   "from": "APR-1.F.end",
+   "to": "APR-2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "APR-1.F.end",
+   "to": "GATE-A.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.724
+  },
+  {
+   "from": "APR-2.R.end",
+   "to": "APR-1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 3.0
+  },
+  {
+   "from": "APR-2.R.end",
+   "to": "GATE-A.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.0
+  },
+  {
+   "from": "GATE-A.R.end",
+   "to": "APR-1.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.0
+  },
+  {
+   "from": "GATE-A.R.end",
+   "to": "APR-2.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.724
+  },
+  {
+   "from": "APR-2.F.end",
+   "to": "APR-3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.69
+  },
+  {
+   "from": "APR-2.F.end",
+   "to": "GATE-B.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.724
+  },
+  {
+   "from": "APR-3.R.end",
+   "to": "APR-2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.69
+  },
+  {
+   "from": "APR-3.R.end",
+   "to": "GATE-B.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 0.733
+  },
+  {
+   "from": "GATE-B.R.end",
+   "to": "APR-2.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.0
+  },
+  {
+   "from": "GATE-B.R.end",
+   "to": "APR-3.F.start",
+   "kind": "junction",
+   "road": null,
+   "length": 2.493
+  },
+  {
+   "from": "APR-3.F.end",
+   "to": "APR-3.R.start",
+   "kind": "junction",
+   "road": null,
+   "length": 1.3
+  }
+ ]
+}

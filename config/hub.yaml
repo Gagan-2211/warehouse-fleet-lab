@@ -1,0 +1,116 @@
+# Phase 4: auction rules, cost weights and simulated battery. Fixed before the first auction ran; the time and checksum are in results/hub_declared.txt.
+
+auction:
+  window_s: 1.0          # bids are accepted this long; the auction closes earlier when every robot has answered
+  accept_s: 1.5          # the winner has to confirm within this time, otherwise the next bid gets the task
+  valid_s: 4.0           # a bid is void this long after it was made
+  retry_s: 10            # a task nobody took although a robot was free is offered again after this time; with no robot free, as soon as one is
+  silent_s: 3.0          # no sign of life from a robot's agent for this long = fault
+  give_up: 3             # auctions in which every robot reports "no open road" before the task counts as failed
+  requeue: 2             # how often a task may return to the queue after a robot fault
+  blocked_s: 30          # a robot that waits this long for floor held by a broken robot is out as well: the lanes are one-way, it cannot turn round
+
+cost:                    # points without a unit. One point = one minute of driving to the station. The lowest total wins.
+  travel: 1.0            # per 60 s of driving from the bay to the station
+  completion: 0.5        # per 60 s of service and driving home: the task is served by then, but the robot is still bound
+  waiting: 1.0           # per 60 s of predicted waiting for reserved floor, out and home
+  tracking: 1.0          # times the share of the safety margin (margin_m) that this controller's largest measured path error uses up
+  margin_m: 0.20         # planned clearance 0.65 m minus the limit 0.45 m
+  energy: 0.2            # per 5 kJ of the calculated energy proxy
+  battery: 1.0           # times 0 with comfort_pct or more left after the mission, rising to 1 at reserve_pct
+
+battery:                 # SIMULATED. The capacity is scaled down so that a robot has to recharge within minutes
+  capacity_kJ: 40
+  reserve_pct: 20        # a robot that would come home with less may not bid
+  comfort_pct: 50
+  charge_below_pct: 35   # at home with less than this, or after turning a task down because of the battery: recharge
+  charge_to_pct: 80      # bids again from here on
+  charge_pct_per_s: 1.0
+
+service_s:               # SIMULATED work: the robot stands at the station this long. Nothing is gripped, stowed or inspected
+  receiving: 8
+  storage: 6
+  transport: 5
+  pick_and_place: 10
+  inspection: 9
+  dispatch: 8
+
+# ---------------------------------------------------------------- new in Phase 5. Nothing above was changed except charge_below_pct, which is now called ready_pct below.
+
+energy:
+  margin_kJ: 0.8         # on top of every forecast at worst; the driving part of 104 Phase 4 missions was never off by more than 0.7 kJ
+  stop_pct: 20.3         # on the road with this little left: stop here and report it, so that nothing ever moves below 20 %
+  lead_s: 8              # a robot at work asks for a substitute this long before it has to leave
+  urgent_pct: 4          # forecast at worst less than this above the reserve: first in line for floor
+  ready_pct: 60          # at home with less than this: recharge. One congested mission needs up to 40 % at worst, plus the reserve
+
+queue:
+  exit_s: 3              # a task is only awarded to a robot that can leave its bay now; if none can, look again after this time
+  stuck_s: 20            # a substitute or helper that has not got out of its bay after this time gives the job back
+
+peers:                   # auctions among the robots themselves
+  window_s: 1.0          # offers are collected this long, or until everybody has answered
+  answer_s: 1.5          # time to confirm a choice, and for the hub to answer a change of owner
+  rounds: 2              # a second round only if somebody did not answer or was in the middle of another auction
+  again_s: 12            # a robot that cannot drive asks again after this time
+  give_up: 4             # ... and calls itself lost after this many rounds in which nobody could ever come (no drawbar, no way to the place)
+  patience_s: 600        # ... or after this time, if the others are always busy or too low on battery
+
+skills:                  # lift: second pair of hands for a joint job. tow: drawbar and enough traction. SIMULATED abilities; all eight bodies are the same
+  R01: [lift]
+  R02: [tow]
+  R03: [tow]
+  R04: [lift]
+  R05: [tow]
+  R06: [lift]
+  R07: [tow]
+  R08: [lift, tow]
+
+joint:
+  patience_s: 90         # wait this long for the other robot before the job is left half done
+
+hazard:
+  range_m: 6.0           # SIMULATED tile sensor: reports a broken tile inside this range ...
+  half_angle_deg: 60     # ... and this far to either side of straight ahead. No camera, no image recognition
+  confidence: 0.9
+  valid_s: 900
+  keep_m: 0.60           # planned distance of a robot's centre to the edge of a broken tile (limit 0.45 m)
+  keep_robot_m: 0.95     # and to the body of a robot that stands still for good: together with its radius almost the 1.25 m of the traffic rule
+
+tow:
+  hitch_s: 6             # planned time for wheels off, coupling and pulling tight
+  drop_s: 3
+  tries: 2
+
+repair:                  # SIMULATED: nothing is mended, the robot waits
+  dwell_s: 20
+  charge_to_pct: 45      # the repair bay has a charger too
+  check_m: 2.0           # health check over the first metres driven alone
+  check_error_m: 0.10
+  rounds: 3              # fetched and repaired so often without getting home once: nobody comes any more, a person is asked for
+
+# ---------------------------------------------------------------- new in Phase 6. Nothing above was changed.
+
+load:                    # consumption beyond the energy model, read from a SIMULATED power meter on the road and in the bay
+  smooth_s: 10           # the figure used in every forecast is an average over about this long (as in Phase 5)
+  raw_s: 1               # quick average that tells driving and standing apart
+  alarm_W: 15            # more than this above the model is a fault (a robot at rest needs 40 W) ... Phase 6.1: compared with the quick average over raw_s, no longer with every single reading
+  clear_s: 10            # ... and is over after this many calm seconds, counted only while the meter answers
+  react_s: 30            # margin after a fault: the worst case of a bid includes the highest load for this long, the time to notice it again and to hand over ...
+  guard_max_kJ: 3.0      # ... but never more than this. A full robot has about 8 kJ to spare on the longest mission, so the margin alone cannot keep it out of work
+  fade_s: 60             # the margin halves after this many calm seconds, times the number of faults so far
+  gap_s: 3               # no reading for this long: the battery counts as unknown
+  blind_W: 60            # extra load assumed while there is no reading, or the last one measured if that was more
+
+# ---------------------------------------------------------------- new in Phase 6.1. Nothing above was changed.
+
+shelter:                 # a robot whose battery will probably not last to its bay turns off early and waits off the lanes, instead of stopping at the reserve in a gate or crossing
+  off_lane_m: 2.5        # only stations whose pad is at least this far from the middle of every lane: 14 of 30. The storage pads are 0.75 m away, a robot there would still be in the way
+  nearest: 4             # so many free pads are looked at, nearest first, and the repair bay, which has a charger
+  margin_pct: 1.5        # battery it must still have above the stop limit when it gets there
+  again_s: 3             # nothing found: goes on and looks again after this time
+
+starved:                 # a free robot that wins or could win a task, but others stand in front of its bay
+  look_s: 30             # after an auction that failed only for that reason the task is offered again as soon as one of the ways out is free, at the latest after this time
+  after_s: 60            # passed over for this long: robots that are not in front of its bay yet are not let in ...
+  keep_s: 20             # ... for so long at most, then for as long again they are. Robots short of battery are always let in

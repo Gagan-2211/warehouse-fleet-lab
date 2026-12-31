@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(wdl_core CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic -Wshadow)
+find_package(ament_cmake REQUIRED)
+
+add_library(wdl_core src/docking_core.cpp src/mlp_policy.cpp)
+target_include_directories(wdl_core PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
+set_target_properties(wdl_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+install(DIRECTORY include/ DESTINATION include)
+install(TARGETS wdl_core EXPORT export_wdl_core ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)
+ament_export_targets(export_wdl_core HAS_LIBRARY_TARGET)
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_docking_core test/test_docking_core.cpp)
+  target_link_libraries(test_docking_core wdl_core)
+endif()
+ament_package()

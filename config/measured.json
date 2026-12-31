@@ -1,0 +1,30 @@
+{
+  "source": "Historical Phase 3 controller-calibration summary (private archive; numeric factors retained)",
+  "sha256": "1d736b126fa60c6fe5aa58a01689906221c9e2567dab9d876d223dea720df36f",
+  "controllers": {
+    "pure_pursuit": {
+      "time": 0.9782,
+      "energy": 0.9858,
+      "error_m": 0.0386,
+      "drives": 6
+    },
+    "stanley": {
+      "time": 0.9766,
+      "energy": 0.989,
+      "error_m": 0.0329,
+      "drives": 6
+    },
+    "lqr": {
+      "time": 0.9762,
+      "energy": 0.9846,
+      "error_m": 0.0251,
+      "drives": 6
+    },
+    "mpc": {
+      "time": 0.9771,
+      "energy": 0.9828,
+      "error_m": 0.0248,
+      "drives": 6
+    }
+  }
+}

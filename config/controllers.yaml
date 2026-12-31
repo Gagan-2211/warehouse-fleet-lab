@@ -1,0 +1,27 @@
+# Parameters of the four steering laws. Equations: src/fleet_control/include/fleet_control/laws.hpp. Everything else (speed profile, limits, turning, reversing,
+# arrival, lidar look-ahead) is shared code in driver.hpp and path.hpp and identical for all four.
+# Found by scripts/tune.py, each law on its own, by the same rule and on routes the comparison does not use (results/tuning/).
+# Condition for every setting: from 15 cm beside the path back to within 3 cm after at most 3 m.
+pure_pursuit:            # w = v 2y / L^2 with L = clamp(t_look v, l_min, l_max)
+  t_look: 0.7            # s
+  l_min: 0.25            # m
+  l_max: 0.8             # m, never reached at 0.6 m/s
+stanley:                 # delta = -eth_f - atan(k ey_f / (k_soft + v)) - k_yaw (w - kappa v),  w = v tan(delta) / axle
+  k: 0.6                 # m/s per m
+  k_soft: 0.3            # m/s
+  axle: 0.15             # m, distance of the virtual front axle
+  k_yaw: 0               # s, yaw-rate damping: tried, not needed
+lqr:                     # w = kappa v - K [ey, eth], K(v) from the discrete Riccati equation
+  q_y: 1                 # 1/m2
+  q_th: 3                # 1/rad2
+  r: 1                   # s2/rad2
+  preview: 0.1           # s, path curvature is read this far ahead
+mpc:                     # 20 steps of 0.1 s; cost and constraints in laws.hpp
+  q_y: 30                # 1/m2
+  q_th: 30               # 1/rad2
+  q_v: 150               # s2/m2
+  q_w: 0.05              # s2/rad2
+  r_a: 0.1               # s4/m2
+  r_al: 0.03             # s4/rad2
+  q_end: 5               # weight of the last step
+  max_iter: 400          # solver iterations per control step at most

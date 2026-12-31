@@ -1,0 +1,31 @@
+# The native runs still owed, in this order. Read by scripts/native_run.sh. stage | scenario | Gazebo seeds
+# A stage starts only when the one before it has passed and somebody has looked at it. The stage "bench" is written by scripts/benchmark.py plan.
+p8_pad      | docking_dispatch        | 1 2 3
+p8_load     | load_store              | 1 2 3
+p8_load     | load_dispatch           | 1 2 3
+p8_load     | load_chain              | 1 2
+p8_load     | load_missing            | 1
+p8_load     | load_misaligned         | 1
+p8_load     | load_heavy              | 1
+p8_load     | load_fork_jam           | 1
+p8_load     | load_release_jam        | 1
+p8_load     | load_lost               | 1
+p8_load     | load_cancel             | 1
+p8_load     | load_blocked            | 1
+p8_load     | load_low                | 1
+p8_load     | load_agent_dies         | 1
+p8_load     | load_occupied           | 1
+p8_fleet    | load_breakdown          | 1 2
+p8_fleet    | load_fleet              | 1 2 3
+p8_old      | docking_one             | 1
+p8_old      | docking_missing         | 1
+p8_old      | docking_fleet           | 1
+p8_old      | gates_blocked           | 1
+p8_old      | out_of_reach            | 1
+p8_old      | drain_kinds             | 1
+p8_old      | shift                   | 1
+p9_all      | integration_day         | 1 2 3
+p9_all      | integration_traffic     | 1 2
+p9_all      | integration_faults      | 1 2
+p9_all      | integration_wrong_books | 1
+p9_all      | integration_agent_dies  | 1

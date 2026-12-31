@@ -1,0 +1,8 @@
+# Phase 9: the matched comparison, declared on 28 December 2026 before any of these runs. Do not change a seed after the first run, whatever comes out.
+# The seeds were never used before: earlier phases went up to 987 and used 1000 to 3787 only for sim.py --check, which draws other streams.
+# Same seed = same tasks, stations, times, deadlines, batteries, faults, loads and Gazebo noise seed for both rules. Different seeds are different task lists in the same hall, not different places.
+kinds: [light, congested, mixed, freight]
+rules: [cost, nearest]          # cost: controller-aware auction. nearest: the nearest robot that is able, free and has enough battery
+native_seeds: [1201, 1202, 1203]
+point_seeds: [1201, 1230]       # first and last
+min_pairs: 5                    # below this the table only says "too few pairs"

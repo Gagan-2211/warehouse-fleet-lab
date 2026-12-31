@@ -1,0 +1,137 @@
+# One Nav2 set-up for all robots. scripts/make_run.py writes a copy per robot: R00 -> R01..R08, plus its own bay as the start pose.
+# Planner: shortest route on the directed lane graph (scripts/routes.py). Controller: Nav2 Regulated Pure Pursuit, identical for all eight.
+
+/R00/amcl:
+  ros__parameters:
+    use_sim_time: true
+    base_frame_id: R00/base_footprint
+    odom_frame_id: R00/odom
+    global_frame_id: map
+    scan_topic: scan
+    map_topic: /map
+    set_initial_pose: true                       # a parked robot knows its own bay; from there on only wheels and lidar count
+    initial_pose: {x: START_X, y: START_Y, z: 0.0, yaw: START_YAW}
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    alpha1: 0.02                                 # wheel odometry noise, set from measurement: 0.1 % in distance, 2 % in turning, plus a margin
+    alpha2: 0.005
+    alpha3: 0.005
+    alpha4: 0.002
+    laser_model_type: likelihood_field_prob      # with the 2.5 cm outline map: 0.02 m mean error, plain likelihood_field 0.07 m on the same drive
+    do_beamskip: true                            # ignore beams that hit something not on the map, such as a parked neighbour; without this and
+    beam_skip_distance: 0.15                     # the tight odometry noise R03 was off by 0.3 m while backing out between two parked robots, now 0.04 m
+    beam_skip_threshold: 0.3
+    beam_skip_error_threshold: 0.9
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 25.0
+    laser_min_range: 0.06
+    max_beams: 90
+    sigma_hit: 0.1
+    z_hit: 0.9
+    z_rand: 0.1
+    z_max: 0.05
+    z_short: 0.05
+    max_particles: 1500
+    min_particles: 400
+    pf_err: 0.05
+    pf_z: 0.99
+    resample_interval: 1
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    update_min_a: 0.05
+    update_min_d: 0.05
+    save_pose_rate: 0.5
+    tf_broadcast: true
+    transform_tolerance: 0.5
+
+/R00/controller_server:
+  ros__parameters:
+    use_sim_time: true
+    odom_topic: odom
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 60.0                      # keep standing in front of an obstacle; fleet.py decides when that counts as stalled
+    progress_checker_plugin: progress_checker
+    goal_checker_plugins: [stop_point, reverse_stop]
+    controller_plugins: [FollowLane, BackOut]
+    progress_checker: {plugin: "nav2_controller::SimpleProgressChecker", required_movement_radius: 0.05, movement_time_allowance: 120.0}
+    stop_point: {plugin: "nav2_controller::SimpleGoalChecker", xy_goal_tolerance: 0.08, yaw_goal_tolerance: 0.08, stateful: true}
+    reverse_stop: {plugin: "nav2_controller::SimpleGoalChecker", xy_goal_tolerance: 0.08, yaw_goal_tolerance: 6.3, stateful: true}
+    FollowLane:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.6
+      use_velocity_scaled_lookahead_dist: true   # look 1.3 s ahead: longer than the robot needs to build up a turn, otherwise it swings around the path
+      lookahead_time: 1.3
+      min_lookahead_dist: 0.45
+      max_lookahead_dist: 0.8
+      transform_tolerance: 0.3
+      min_approach_linear_velocity: 0.06
+      approach_velocity_scaling_dist: 0.7
+      use_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 1.2   # 0.4 m/s in a 0.8 m corner
+      regulated_linear_scaling_min_speed: 0.25
+      use_cost_regulated_linear_velocity_scaling: false
+      use_rotate_to_heading: true
+      rotate_to_heading_min_angle: 0.6
+      rotate_to_heading_angular_vel: 0.7
+      max_angular_accel: 1.05
+      allow_reversing: false
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.5   # braking from 0.6 m/s takes 0.36 m; with 1.0 s a robot stopped 0.44 m from a box
+      max_robot_pose_search_dist: 1.5
+    BackOut:                                     # straight reverse out of a bay or station at PAL's reverse limit
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.2
+      lookahead_dist: 0.4
+      use_velocity_scaled_lookahead_dist: false
+      transform_tolerance: 0.3
+      min_approach_linear_velocity: 0.06
+      approach_velocity_scaling_dist: 0.3
+      use_regulated_linear_velocity_scaling: false
+      use_cost_regulated_linear_velocity_scaling: false
+      use_rotate_to_heading: false
+      allow_reversing: true
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      max_robot_pose_search_dist: 1.5
+
+/R00/local_costmap/local_costmap:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: R00/odom
+    robot_base_frame: R00/base_footprint
+    rolling_window: true
+    width: 4
+    height: 4
+    resolution: 0.05
+    robot_radius: RADIUS
+    update_frequency: 5.0
+    publish_frequency: 1.0
+    transform_tolerance: 0.3
+    plugins: [seen]
+    seen:
+      plugin: "nav2_costmap_2d::ObstacleLayer"
+      enabled: true
+      observation_sources: scan
+      scan: {topic: /R00/scan, data_type: LaserScan, marking: true, clearing: true, max_obstacle_height: 2.0, raytrace_max_range: 4.0, raytrace_min_range: 0.0, obstacle_max_range: 3.0, obstacle_min_range: 0.0}
+
+/R00/velocity_smoother:                          # PAL's published PMB-2 speed and acceleration limits, applied to every command
+  ros__parameters:
+    use_sim_time: true
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: OPEN_LOOP
+    max_velocity: [1.0, 0.0, 1.05]
+    min_velocity: [-0.2, 0.0, -1.05]
+    max_accel: [0.5, 0.0, 1.05]
+    max_decel: [-0.5, 0.0, -1.05]
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+
+/R00/lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    bond_timeout: 0.0
+    node_names: [amcl, velocity_smoother, controller_server]

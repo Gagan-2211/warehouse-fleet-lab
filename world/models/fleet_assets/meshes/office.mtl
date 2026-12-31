@@ -1,0 +1,42 @@
+newmtl c_222_226_230
+Ka 0.8706 0.8863 0.9020
+Kd 0.8706 0.8863 0.9020
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl c_150_190_214
+Ka 0.5882 0.7451 0.8392
+Kd 0.5882 0.7451 0.8392
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl c_92_98_108
+Ka 0.3608 0.3843 0.4235
+Kd 0.3608 0.3843 0.4235
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+
+newmtl tex_txt_FLEET_HUB___RESERVED_34383e_133
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_FLEET_HUB___RESERVED_34383e_133.png
+
+newmtl tex_txt_RESERVED_5c626c_40
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_RESERVED_5c626c_40.png
+

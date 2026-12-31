@@ -1,0 +1,30 @@
+# Phase 3 demo: four controller families on Phase 2's fixed missions, traffic rule and pass limits. Metres, seconds, degrees. Frame "map" as in Phase 1.
+
+limits:                          # declared before the first scored run; do not loosen them to get a pass
+  transit_clearance_m: 0.45      # robot CENTRE to any solid, everywhere except the robot's own charging pedestal while inside its own bay
+  robot_gap_m: 0.334             # body to body = 2 x the 0.167 m planning margin, i.e. centres at least 0.90 m apart
+  arrival_m: 0.25                # true pose against the station's or bay's work pose
+  arrival_deg: 15
+  contacts: 0                    # robot body with anything: walls, racks, pallets, rails, pedestals, other robots
+
+robot:
+  radius: 0.283                  # measured in Phase 1; also the radius of the simulated body
+  height: 0.85
+
+traffic:
+  separation_m: 1.25             # path to path between two reservations: 0.90 m limit + 0.35 m for localisation and tracking of both robots
+  dwell_s: 6                     # stand at the station; no work is simulated
+  stall_s: 25                    # free to drive but not moving for this long = stalled
+  wait_limit_s: 240              # waiting for floor longer than this = timed out
+  mission_limit_s: 900           # everybody home by then, or it counts as a timeout
+
+# start = seconds after the fleet is ready. controller: pure_pursuit, stanley, lqr, mpc, or baseline (Phase 2's Nav2 Regulated Pure Pursuit)
+robots:
+  R01: {controller: pure_pursuit, bay: CHG-01, station: RCV-3,   start: 0, colour: [214, 48, 49]}      # receiving
+  R02: {controller: pure_pursuit, bay: CHG-02, station: STO-B1W, start: 0, colour: [24, 100, 214]}     # storage
+  R03: {controller: stanley,      bay: CHG-03, station: RCV-2,   start: 0, colour: [28, 148, 70]}      # receiving, the Phase 1 gate route
+  R04: {controller: stanley,      bay: CHG-04, station: PNP-1,   start: 0, colour: [236, 124, 20]}     # pick-and-place
+  R05: {controller: lqr,          bay: CHG-05, station: QA-1,    start: 0, colour: [126, 66, 190]}     # inspection
+  R06: {controller: lqr,          bay: CHG-06, station: STO-D1W, start: 0, colour: [0, 150, 160]}      # storage
+  R07: {controller: mpc,          bay: CHG-07, station: TRN-2,   start: 0, colour: [214, 52, 140]}     # transport
+  R08: {controller: mpc,          bay: CHG-08, station: DSP-2,   start: 0, colour: [240, 196, 24]}     # dispatch

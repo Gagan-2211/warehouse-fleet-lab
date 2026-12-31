@@ -1,0 +1,336 @@
+frame: map
+units: metres, radians; pose = [x, y, yaw]
+layout_sha256: e4c68abee49745d933376b78127132e405371236351bac321d60e4cccc2ac0cf
+zones:
+- id: HOME
+  type: charging
+  label: HOME / CHARGING
+  rect: [0.3, 0.05, 16.2, 5.55]
+- id: RCV
+  type: receiving
+  label: RECEIVING
+  rect: [0.1, 9.6, 6.2, 19.9]
+- id: STO
+  type: storage
+  label: STORAGE
+  rect: [9.6, 8.85, 29.8, 19.35]
+- id: TRN
+  type: transport
+  label: TRANSPORT PICKUP / DROP-OFF
+  rect: [21.4, 0.05, 30.2, 5.7]
+- id: PNP
+  type: pick_place
+  label: PICK & PLACE
+  rect: [9.8, 22.55, 20.2, 27.9]
+- id: QA
+  type: inspection
+  label: QA / INSPECTION
+  rect: [21.4, 22.55, 30.2, 27.9]
+- id: DSP
+  type: dispatch
+  label: DISPATCH
+  rect: [33.0, 8.4, 39.9, 19.9]
+- id: false
+  type: reserved
+  label: FLEET HUB (RESERVED)
+  rect: [35.6, 23.0, 39.9, 27.9]
+- id: EMP
+  type: buffer
+  label: EMPTIES
+  rect: [35.6, 0.05, 39.9, 7.6]
+- id: PAL
+  type: buffer
+  label: PALLET STORE
+  rect: [0.1, 23.9, 8.6, 27.9]
+stations:
+- id: CHG-01
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [1.6, 2.6, -1.5708]
+  work: [1.6, 0.8, -1.5708]
+  exit: [1.6, 2.6, 1.5708]
+- id: CHG-02
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [3.5, 2.6, -1.5708]
+  work: [3.5, 0.8, -1.5708]
+  exit: [3.5, 2.6, 1.5708]
+- id: CHG-03
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [5.4, 2.6, -1.5708]
+  work: [5.4, 0.8, -1.5708]
+  exit: [5.4, 2.6, 1.5708]
+- id: CHG-04
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [7.3, 2.6, -1.5708]
+  work: [7.3, 0.8, -1.5708]
+  exit: [7.3, 2.6, 1.5708]
+- id: CHG-05
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [9.2, 2.6, -1.5708]
+  work: [9.2, 0.8, -1.5708]
+  exit: [9.2, 2.6, 1.5708]
+- id: CHG-06
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [11.1, 2.6, -1.5708]
+  work: [11.1, 0.8, -1.5708]
+  exit: [11.1, 2.6, 1.5708]
+- id: CHG-07
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [13.0, 2.6, -1.5708]
+  work: [13.0, 0.8, -1.5708]
+  exit: [13.0, 2.6, 1.5708]
+- id: CHG-08
+  zone: HOME
+  type: charge
+  capacity: 1
+  approach: [14.9, 2.6, -1.5708]
+  work: [14.9, 0.8, -1.5708]
+  exit: [14.9, 2.6, 1.5708]
+- id: RCV-1
+  zone: RCV
+  type: unload
+  capacity: 1
+  approach: [5.0, 11.2, 3.14159]
+  work: [4.05, 11.2, 3.14159]
+  exit: [5.0, 11.2, 0.0]
+- id: RCV-2
+  zone: RCV
+  type: unload
+  capacity: 1
+  approach: [5.0, 12.8, 3.14159]
+  work: [4.05, 12.8, 3.14159]
+  exit: [5.0, 12.8, 0.0]
+- id: RCV-3
+  zone: RCV
+  type: unload
+  capacity: 1
+  approach: [5.0, 16.7, 3.14159]
+  work: [4.05, 16.7, 3.14159]
+  exit: [5.0, 16.7, 0.0]
+- id: RCV-4
+  zone: RCV
+  type: unload
+  capacity: 1
+  approach: [5.0, 18.3, 3.14159]
+  work: [4.05, 18.3, 3.14159]
+  exit: [5.0, 18.3, 0.0]
+- id: STO-A1E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [12.2, 9.95, 3.14159]
+  work: [11.45, 9.95, 3.14159]
+  exit: [12.2, 9.95, 1.5708]
+- id: STO-B1W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [12.2, 11.85, 0.0]
+  work: [12.95, 11.85, 0.0]
+  exit: [12.2, 11.85, 1.5708]
+- id: STO-A2E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [12.2, 16.35, 3.14159]
+  work: [11.45, 16.35, 3.14159]
+  exit: [12.2, 16.35, 1.5708]
+- id: STO-B2W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [12.2, 18.25, 0.0]
+  work: [12.95, 18.25, 0.0]
+  exit: [12.2, 18.25, 1.5708]
+- id: STO-B1E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [17.2, 9.95, 3.14159]
+  work: [16.45, 9.95, 3.14159]
+  exit: [17.2, 9.95, -1.5708]
+- id: STO-C1W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [17.2, 11.85, 0.0]
+  work: [17.95, 11.85, 0.0]
+  exit: [17.2, 11.85, -1.5708]
+- id: STO-B2E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [17.2, 16.35, 3.14159]
+  work: [16.45, 16.35, 3.14159]
+  exit: [17.2, 16.35, -1.5708]
+- id: STO-C2W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [17.2, 18.25, 0.0]
+  work: [17.95, 18.25, 0.0]
+  exit: [17.2, 18.25, -1.5708]
+- id: STO-C1E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [22.2, 9.95, 3.14159]
+  work: [21.45, 9.95, 3.14159]
+  exit: [22.2, 9.95, 1.5708]
+- id: STO-D1W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [22.2, 11.85, 0.0]
+  work: [22.95, 11.85, 0.0]
+  exit: [22.2, 11.85, 1.5708]
+- id: STO-C2E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [22.2, 16.35, 3.14159]
+  work: [21.45, 16.35, 3.14159]
+  exit: [22.2, 16.35, 1.5708]
+- id: STO-D2W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [22.2, 18.25, 0.0]
+  work: [22.95, 18.25, 0.0]
+  exit: [22.2, 18.25, 1.5708]
+- id: STO-D1E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [27.2, 9.95, 3.14159]
+  work: [26.45, 9.95, 3.14159]
+  exit: [27.2, 9.95, -1.5708]
+- id: STO-E1W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [27.2, 11.85, 0.0]
+  work: [27.95, 11.85, 0.0]
+  exit: [27.2, 11.85, -1.5708]
+- id: STO-D2E
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [27.2, 16.35, 3.14159]
+  work: [26.45, 16.35, 3.14159]
+  exit: [27.2, 16.35, -1.5708]
+- id: STO-E2W
+  zone: STO
+  type: stow
+  capacity: 1
+  approach: [27.2, 18.25, 0.0]
+  work: [27.95, 18.25, 0.0]
+  exit: [27.2, 18.25, -1.5708]
+- id: TRN-1
+  zone: TRN
+  type: pickup
+  capacity: 1
+  approach: [22.9, 4.2, -1.5708]
+  work: [22.9, 3.25, -1.5708]
+  exit: [22.9, 4.2, 1.5708]
+- id: TRN-2
+  zone: TRN
+  type: pickup
+  capacity: 1
+  approach: [25.8, 4.2, -1.5708]
+  work: [25.8, 3.25, -1.5708]
+  exit: [25.8, 4.2, 1.5708]
+- id: TRN-3
+  zone: TRN
+  type: drop_off
+  capacity: 1
+  approach: [28.7, 4.2, -1.5708]
+  work: [28.7, 3.25, -1.5708]
+  exit: [28.7, 4.2, 1.5708]
+- id: PNP-1
+  zone: PNP
+  type: pick
+  capacity: 1
+  approach: [12.6, 23.75, 1.5708]
+  work: [12.6, 24.45, 1.5708]
+  exit: [12.6, 23.75, -1.5708]
+- id: PNP-2
+  zone: PNP
+  type: place
+  capacity: 1
+  approach: [17.2, 23.75, 1.5708]
+  work: [17.2, 24.45, 1.5708]
+  exit: [17.2, 23.75, -1.5708]
+- id: QA-1
+  zone: QA
+  type: inspect_in
+  capacity: 1
+  approach: [23.6, 23.75, 1.5708]
+  work: [23.6, 24.45, 1.5708]
+  exit: [23.6, 23.75, -1.5708]
+- id: QA-2
+  zone: QA
+  type: inspect_out
+  capacity: 1
+  approach: [26.8, 23.75, 1.5708]
+  work: [26.8, 24.45, 1.5708]
+  exit: [26.8, 23.75, -1.5708]
+- id: DSP-1
+  zone: DSP
+  type: load_out
+  capacity: 1
+  approach: [34.7, 9.9, 0.0]
+  work: [35.75, 9.9, 0.0]
+  exit: [34.7, 9.9, 3.14159]
+- id: DSP-2
+  zone: DSP
+  type: load_out
+  capacity: 1
+  approach: [34.7, 13.7, 0.0]
+  work: [35.75, 13.7, 0.0]
+  exit: [34.7, 13.7, 3.14159]
+- id: DSP-3
+  zone: DSP
+  type: load_out
+  capacity: 1
+  approach: [34.7, 17.5, 0.0]
+  work: [35.75, 17.5, 0.0]
+  exit: [34.7, 17.5, 3.14159]
+waiting:
+- id: WAIT-S
+  type: waiting
+  capacity: 2
+  slots:
+  - [18.2, 4.9, 1.5708]
+  - [19.8, 4.9, 1.5708]
+- id: WAIT-NW
+  type: waiting
+  capacity: 2
+  slots:
+  - [5.2, 21.1, 0.0]
+  - [5.2, 22.7, 0.0]
+- id: WAIT-NE
+  type: waiting
+  capacity: 2
+  slots:
+  - [34.0, 21.1, 3.14159]
+  - [34.0, 22.7, 3.14159]
+- id: WAIT-SE
+  type: waiting
+  capacity: 2
+  slots:
+  - [34.0, 5.2, 3.14159]
+  - [34.0, 6.8, 3.14159]

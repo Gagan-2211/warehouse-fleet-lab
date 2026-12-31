@@ -1,0 +1,54 @@
+newmtl tex_txt_PICK___PLACE_79569c_71
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_PICK___PLACE_79569c_71.png
+
+newmtl tex_txt_QA___INSPECTION_308870_80
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_QA___INSPECTION_308870_80.png
+
+newmtl tex_txt_PALLET_STORE_787060_51
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_PALLET_STORE_787060_51.png
+
+newmtl tex_txt_STORAGE_ab7c34_32
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_STORAGE_ab7c34_32.png
+
+newmtl tex_txt_RECEIVING_3969a3_32
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_RECEIVING_3969a3_32.png
+
+newmtl tex_txt_DISPATCH_b0543b_43
+Ka 1.0000 1.0000 1.0000
+Kd 1.0000 1.0000 1.0000
+Ks 0.02 0.02 0.02
+Ns 5
+d 1
+illum 2
+map_Kd txt_DISPATCH_b0543b_43.png
+

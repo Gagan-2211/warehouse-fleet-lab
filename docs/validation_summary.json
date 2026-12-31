@@ -1,0 +1,851 @@
+{
+  "scope": "Historical actual Gazebo simulation validation and separate point-model comparisons. Public packaging not natively retested; no physical hardware or universal superiority claim.",
+  "status": "Numerical validation passed; D3 original Gazebo recordings/pictures incomplete.",
+  "phase8": {
+    "declared_native": 34,
+    "supplemental_true_shifted": 1,
+    "accepted": 35,
+    "motion_goals": 284,
+    "contacts": 0
+  },
+  "phase9": {
+    "native_integrations": 9,
+    "integration_motion_goals": 200,
+    "integration_contacts": 0,
+    "ctrl_c_stop_wall_s": 1.677277208000305,
+    "point_benchmark_passed": 240,
+    "native_benchmark_passed": 24,
+    "native_matched_pairs": 12,
+    "native_benchmark_motion_goals": 565,
+    "native_benchmark_contacts": 0
+  },
+  "integration_cases": [
+    {
+      "seq": 1,
+      "scenario": "integration_day",
+      "seed": 1,
+      "status": "PASS",
+      "revision": "fix13",
+      "goals": [
+        26,
+        26
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 2,
+      "scenario": "integration_day",
+      "seed": 2,
+      "status": "PASS",
+      "revision": "fix13",
+      "goals": [
+        26,
+        26
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 3,
+      "scenario": "integration_day",
+      "seed": 3,
+      "status": "PASS",
+      "revision": "fix14",
+      "goals": [
+        26,
+        26
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 4,
+      "scenario": "integration_traffic",
+      "seed": 1,
+      "status": "PASS",
+      "revision": "fix14",
+      "goals": [
+        24,
+        24
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 5,
+      "scenario": "integration_traffic",
+      "seed": 2,
+      "status": "PASS",
+      "revision": "fix14",
+      "goals": [
+        24,
+        24
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 6,
+      "scenario": "integration_faults",
+      "seed": 1,
+      "status": "PASS",
+      "revision": "fix15c",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 7,
+      "scenario": "integration_faults",
+      "seed": 2,
+      "status": "PASS",
+      "revision": "fix15c",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 8,
+      "scenario": "integration_wrong_books",
+      "seed": 1,
+      "status": "PASS",
+      "revision": "fix16",
+      "goals": [
+        17,
+        17
+      ],
+      "contacts": 0
+    },
+    {
+      "seq": 9,
+      "scenario": "integration_agent_dies",
+      "seed": 1,
+      "status": "PASS_SPLIT_VALIDATION",
+      "goals": [
+        17,
+        17
+      ],
+      "contacts": 0
+    }
+  ],
+  "benchmark_cases": [
+    {
+      "kind": "light",
+      "seed": 1201,
+      "policy": "cost",
+      "revision": "fix16",
+      "status": "PASS",
+      "goals": [
+        18,
+        18
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 569.6,
+      "actual_rtf": 0.443,
+      "actual_min_battery_pct": 37.0,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.3,
+      "actual_update_rate_hz": 444
+    },
+    {
+      "kind": "light",
+      "seed": 1201,
+      "policy": "nearest",
+      "revision": "fix17",
+      "status": "PASS",
+      "goals": [
+        18,
+        18
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 569.6,
+      "actual_rtf": 0.434,
+      "actual_min_battery_pct": 37.0,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.3,
+      "actual_update_rate_hz": 444
+    },
+    {
+      "kind": "light",
+      "seed": 1202,
+      "policy": "nearest",
+      "revision": "fix17",
+      "status": "PASS",
+      "goals": [
+        18,
+        18
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 500.8,
+      "actual_rtf": 0.441,
+      "actual_min_battery_pct": 45.2,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.3,
+      "actual_update_rate_hz": 444
+    },
+    {
+      "kind": "light",
+      "seed": 1202,
+      "policy": "cost",
+      "revision": "fix17",
+      "status": "PASS",
+      "goals": [
+        18,
+        18
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 494.5,
+      "actual_rtf": 0.443,
+      "actual_min_battery_pct": 54.3,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.3,
+      "actual_update_rate_hz": 444
+    },
+    {
+      "kind": "light",
+      "seed": 1203,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        19,
+        19
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 490.7,
+      "actual_rtf": 0.663,
+      "actual_min_battery_pct": 53.0,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "light",
+      "seed": 1203,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        18,
+        18
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 526.5,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 47.7,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1201,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        28,
+        28
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 519.2,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 42.5,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 2
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1201,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        29,
+        29
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 522.2,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 42.0,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 1
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1202,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        28,
+        28
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 461.3,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 45.2,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 2
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1202,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        28,
+        28
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 450.8,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 44.4,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 1
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1203,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        28,
+        28
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 443.8,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 45.0,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 1
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "congested",
+      "seed": 1203,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        29,
+        29
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 535.2,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 43.5,
+      "actual_task_outcomes": {
+        "tasks": 14,
+        "done": 14,
+        "cancelled": 0,
+        "late": 1
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1201,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        26,
+        26
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 483.6,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 45.2,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1201,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        26,
+        26
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 480.2,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 34.7,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1202,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        29,
+        29
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 633.6,
+      "actual_rtf": 0.662,
+      "actual_min_battery_pct": 39.3,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 4
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1202,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        31,
+        31
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 718.9,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 42.1,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 4
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1203,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        27,
+        27
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 706.0,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 12.2,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "mixed",
+      "seed": 1203,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        27,
+        27
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 705.9,
+      "actual_rtf": 0.661,
+      "actual_min_battery_pct": 12.2,
+      "actual_task_outcomes": {
+        "tasks": 12,
+        "done": 12,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1201,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 658.6,
+      "actual_rtf": 0.65,
+      "actual_min_battery_pct": 46.2,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1201,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 657.8,
+      "actual_rtf": 0.649,
+      "actual_min_battery_pct": 46.3,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1202,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 530.8,
+      "actual_rtf": 0.65,
+      "actual_min_battery_pct": 40.8,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1202,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 530.7,
+      "actual_rtf": 0.648,
+      "actual_min_battery_pct": 40.8,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1203,
+      "policy": "cost",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 586.9,
+      "actual_rtf": 0.65,
+      "actual_min_battery_pct": 45.5,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    },
+    {
+      "kind": "freight",
+      "seed": 1203,
+      "policy": "nearest",
+      "revision": "fix17_fast45",
+      "status": "PASS",
+      "goals": [
+        20,
+        20
+      ],
+      "contacts": 0,
+      "actual_simulated_s": 579.7,
+      "actual_rtf": 0.649,
+      "actual_min_battery_pct": 46.3,
+      "actual_task_outcomes": {
+        "tasks": 9,
+        "done": 9,
+        "cancelled": 0,
+        "late": 0
+      },
+      "execution_pace": 0.45,
+      "actual_update_rate_hz": 666
+    }
+  ],
+  "matched_pairs": [
+    {
+      "kind": "light",
+      "seed": 1201,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 444,
+      "execution_pace": 0.3,
+      "matched_task_work": true
+    },
+    {
+      "kind": "light",
+      "seed": 1202,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 444,
+      "execution_pace": 0.3,
+      "matched_task_work": true
+    },
+    {
+      "kind": "light",
+      "seed": 1203,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "congested",
+      "seed": 1201,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "congested",
+      "seed": 1202,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "congested",
+      "seed": 1203,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "mixed",
+      "seed": 1201,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "mixed",
+      "seed": 1202,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "mixed",
+      "seed": 1203,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "freight",
+      "seed": 1201,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "freight",
+      "seed": 1202,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    },
+    {
+      "kind": "freight",
+      "seed": 1203,
+      "scenarios_equal_except_policy": true,
+      "actual_world_equal_except_run_and_source_paths": true,
+      "actual_step_s": 0.001,
+      "actual_rate_hz": 666,
+      "execution_pace": 0.45,
+      "matched_task_work": true
+    }
+  ],
+  "actual_browser": {
+    "live": true,
+    "original_scenario": "integration_day",
+    "seed": 1,
+    "actual_event": {
+      "type": "LOADED",
+      "robot": "R01",
+      "load": "KLT-2",
+      "simulated_s": 84.96,
+      "simulated_kg": 4.97
+    },
+    "screenshots": [
+      "docs/images/live_hub.png",
+      "docs/images/live_auctions.png"
+    ]
+  },
+  "original_failed_attempts_preserved_private": [
+    {
+      "scenario": "integration_day",
+      "seed": 3,
+      "failure": "Original mission passed but composed Nav2 process exceeded strict shutdown; bounded lifecycle finalization correction and exact seed replay passed."
+    },
+    {
+      "scenario": "integration_faults",
+      "seed": 1,
+      "failure": "Unexpected second disable due battery reserve-stop after aborted recovery; evidence-based cooperative yielding corrected, exact scenario replay passed."
+    },
+    {
+      "scenario": "integration_wrong_books",
+      "seed": 1,
+      "failure": "Two original attempts stopped at unavailable/stale local TF despite actual source continuity in the second; independent local TF receiver corrected, exact original scenario passed."
+    },
+    {
+      "scenario": "integration_agent_dies",
+      "seed": 1,
+      "failure": "Original declared mission PASS and actual T03 reassigned, extra moving-death/footprint-contraction stimulus unexercised; retained original extended failure and separately declared actual moving-isolation commissioning PASS."
+    },
+    {
+      "scenario": "light_1201",
+      "seed": 1201,
+      "policy": "nearest",
+      "failure": "Mission/scorer/safety PASS but explicit read-only lifecycle response timed out; bounded retry of idempotent reads only, same seed replay PASS."
+    }
+  ]
+}

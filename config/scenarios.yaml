@@ -1,0 +1,590 @@
+# Task lists for the Fleet Hub. Read by scripts/scenarios.py.
+# robots: battery at the start in percent. tasks: [seconds after READY, station, options]. Options: prio (higher goes first), due (seconds after arrival), cancel (seconds after READY).
+# closed: roads nobody may use. tiles: broken floor, 0.4 m square, at a fraction of a lane or, without a lane, at [x, y]. box: an obstacle nobody was told about. trouble: made-up failures of single robot programs.
+# totes, only for docking stations (config/docking.yaml): {STATION: {off: [dx, dy, degrees]}} the tote does not stand where it should, {missing: true} there is none. trouble dock_blind: [[from_s, for_s], ..]: no pictures in that time of the robot's first, second .. docking.
+# loads (Phase 8): {KLT-1: STATION} or {KLT-1: {at: STATION, off: [along, sideways, degrees], kg: 9, missing: true, unknown: true}}; the hub believes `at`, the rest are facts only the simulator and the scorer know; unknown: stands there, but not in the hub's books. A task with {load: KLT-1, to: STATION} moves it; cancel_loaded: seconds after the load was taken. fork_faults: {R01: {jam_out: metres | jam_down: true, times: 1 | shove_s: seconds on the road}}.
+# trouble that begins with an event, because nobody knows its time beforehand: dies_loaded_s: seconds after the load was taken; drain_handling: {W, for_s} from the start of the first handling.
+# expect: what has to come out; written before the run. Tasks that are not listed have to be DONE. The winners are never prescribed.
+
+demo:
+  title: One shift with everything. Eight robots share the work; one hands its job over before its battery gets low, one needs a helper, a broken tile closes a road, and one breaks down, is towed, repaired and works again
+  robots: {R01: 66, R02: 68, R03: 65, R04: 64, R05: 65, R06: 90, R07: 92, R08: 91}
+  tiles: [{lane: X2.F, at: .5, from_s: 300}]
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks:
+    - [3, RCV-2, {service: 20}]                   # turns out to need far more time than announced
+    - [8, QA-1, {service: 20}]                    # on this way a drive fails
+    - [14, STO-C1W]
+    - [22, RCV-4]
+    - [50, PNP-1]
+    - [290, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [294, STO-C1W]                              # on this way the tile turns up
+    - [350, STO-B1W]
+  work: {T01: 330}
+  limit_s: 1500
+  expect: {handover: [T01], helpers: 1, hazards: 1, reroutes: 1, DISABLED: 1, recoveries: 1, reentries: 1}
+
+auctions:                                         # Phase 4's demo, kept as a regression
+  title: Eight robots, tasks arriving one by one, in pairs and faster than the fleet can work
+  robots: {R01: 95, R02: 80, R03: 38, R04: 90, R05: 85, R06: 75, R07: 90, R08: 70}
+  tasks:
+    - [3, RCV-2]                                  # the first winner is computed, not prescribed
+    - [18, RCV-4]                                 # arrives while the first robot is busy: only the others may bid
+    - [32, STO-B1W]                               # two at the same second
+    - [32, QA-1, {prio: 2, due: 240}]
+    - [45, DSP-2, {prio: 3, due: 260}]
+    - [55, TRN-1]
+    - [62, PNP-1]
+    - [70, STO-D1W]
+    - [80, RCV-1]                                 # by now everybody is busy or charging: these have to wait
+    - [84, DSP-1, {cancel: 100}]                  # withdrawn by the customer while it waits
+    - [88, TRN-3, {prio: 2}]
+    - [150, STO-A2E]
+    - [165, QA-2, {due: 300}]
+  expect: {CANCELLED: [T10], battery_exclusion: true, recharge: true, nobody_free: true, overlap: true}
+
+near_wins:
+  title: Two robots, equal batteries. The nearer one has the less accurate controller (Stanley against MPC)
+  robots: {R04: 90, R07: 90}
+  tasks: [[3, RCV-2]]
+  expect: {winner: nearest}
+
+far_wins:
+  title: Same robots, same task. The nearer robot's battery is lower, so its total cost is higher
+  robots: {R04: 45, R07: 90}
+  tasks: [[3, RCV-2]]
+  expect: {winner: not nearest}
+
+faults_box:
+  title: An unexpected box in aisle A1 north. The robot gets stuck, another one drives around, one station cannot be reached any more
+  robots: {R02: 90, R04: 90, R06: 90, R07: 90}
+  box: A1N
+  tasks: [[3, PNP-1], [20, RCV-2], [95, STO-B2W]]
+  expect: {UNREACHABLE: [T03], DISABLED: 1, FAULT: 1, requeued: [T01], refused_recoveries: 1}   # Phase 4 gave T03 up as failed after five rounds; in Phase 5 it stays open because a hazard is what blocks it, and it is reported
+
+faults_agents:
+  title: Programs fail. One dies as it gets an award, one dies while driving, one always answers too late; two tasks are cancelled; road E1 is closed
+  robots: {R01: 90, R03: 90, R04: 90, R05: 90, R06: 90, R07: 90}
+  closed: [E1]
+  trouble: {R05: {dies_on_award: true}, R07: {dies_at_s: 50}, R06: {late_bids_s: 2.0}}
+  tasks:
+    - [3, RCV-2]                                  # R05 is the likely winner and dies on the award
+    - [6, STO-C2E]                                # R07 is the likely winner and dies on the way; a second way to the station stays open
+    - [10, DSP-2]                                 # only reachable over the closed road
+    - [14, RCV-4, {cancel: 40}]                   # cancelled under way
+    - [60, STO-B1W, {cancel: 61.5}]               # cancelled right after its auction, or while it waits
+    - [70, RCV-1]
+  expect: {FAILED: [T03], CANCELLED: [T04, T05], FAULT: 2, requeued: [T02], withdrawn: true, late_bids: true}
+
+fleet_stop:
+  title: One robot loses its position while others drive. Everybody has to stop
+  robots: {R01: 90, R02: 90, R03: 90, R04: 90, R05: 90, R06: 90, R07: 90, R08: 90}
+  trouble: {R04: {lost_at_s: 62}}
+  tasks: [[2, RCV-2], [3, RCV-3], [4, STO-B1W], [5, QA-1], [6, DSP-2], [7, TRN-1], [8, STO-D1W], [9, PNP-1]]
+  expect: {fleet_stop: true}
+
+# ---- Phase 5. work: seconds the station really needs, which the robot only learns there. drain: extra watts, an injected battery fault. tiles / faults: place on a lane as a fraction of its length.
+handover:
+  title: A robot learns at the station that the work takes far longer than announced. It hands the rest over before its battery gets low, and goes to charge
+  robots: {R01: 62, R02: 61, R03: 63, R04: 62, R05: 61, R06: 64, R07: 63, R08: 62}
+  tasks:
+    - [3, RCV-2, {service: 20}]                   # enough battery for the job as announced, not for what it turns out to be
+    - [25, QA-1]
+    - [150, STO-B1W]
+  work: {T01: 330}
+  expect: {handover: [T01], min_robots_on: {T01: 2}}
+
+drained_on_the_way:
+  title: The battery of one robot suddenly empties much faster on the way to its station. It hands the task over before it arrives and turns back
+  robots: {R01: 90, R02: 86, R03: 88, R04: 92, R05: 80, R06: 84, R07: 62, R08: 82}
+  tasks: [[3, DSP-2, {service: 30}], [30, RCV-3], [60, STO-C1W]]
+  trouble: {R07: {drain: {from_s: 62, until_s: 107, W: 260}}, R08: {drain: {from_s: 62, until_s: 107, W: 260}}}
+  work: {T03: 45}                                # only the substitute gets there, so only it can find out
+  expect: {handover: [T03]}
+
+drained:
+  title: Two robots draw far too much while they still stand in their bays. Phase 5 sent one of them off and it had to hand its task over after 3 s; now both see it on their meters and decline
+  robots: {R01: 90, R02: 86, R03: 88, R04: 92, R05: 80, R06: 84, R07: 62, R08: 82}
+  tasks: [[3, DSP-2, {service: 30}], [30, RCV-3], [60, STO-C1W]]
+  trouble: {R07: {drain: {from_s: 25, until_s: 70, W: 260}}, R08: {drain: {from_s: 25, until_s: 70, W: 260}}}
+  work: {T03: 45}                              
+  expect: {}
+
+nobody_takes_over:
+  title: Two robots, both with work that takes longer than announced, so neither can take over from the other. The rest of the work waits in the list until a robot is ready again
+  robots: {R03: 64, R06: 62}
+  tasks: [[3, RCV-2, {service: 15}], [5, TRN-1, {service: 20}]]
+  work: {T01: 280, T02: 230}
+  expect: {requeued: [T01], recharge: true}
+
+nobody_of_seven:
+  title: All eight robots have work that takes far longer than announced. One runs low and asks; none of the seven others can take over. What is left waits in the list as one record until a robot is free
+  robots: {R01: 90, R02: 88, R03: 92, R04: 90, R05: 88, R06: 61, R07: 92, R08: 90}
+  tasks: [[3, RCV-2, {service: 15}], [6, TRN-1, {service: 15}], [9, QA-1, {service: 15}], [12, DSP-2, {service: 15}], [15, STO-C1W, {service: 15}], [18, RCV-4, {service: 15}], [21, PNP-1, {service: 15}], [24, TRN-3, {service: 15}]]
+  work: {T01: 290, T02: 290, T03: 290, T04: 290, T05: 290, T06: 290, T07: 290, T08: 290}
+  limit_s: 1200
+  expect: {recharge: true}
+
+helper:
+  title: A lifting job that its robot cannot do alone. It asks the others directly; one with a lift comes to the neighbouring pad and both work at the same time
+  robots: {R01: 88, R02: 90, R03: 92, R04: 34, R05: 86, R06: 85, R07: 90, R08: 78}
+  tasks:
+    - [3, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [12, RCV-2]
+    - [120, RCV-3, {pair: RCV-4, needs: lift, joint: 10, service: 8}]
+    - [122, QA-1, {pair: QA-2, needs: lift, joint: 10, service: 8}]
+  expect: {helpers: 3}
+
+no_helper:
+  title: A job for two robots, but nobody else in the hall can lift. The robot asks several times, then gives the job back instead of blocking the station for ever
+  robots: {R02: 90, R03: 92, R05: 86, R07: 90}
+  tasks: [[3, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}], [20, QA-1]]
+  limit_s: 1200
+  expect: {UNREACHABLE: [T01]}
+
+two_ask:
+  title: Two robots need a second pair of hands at the same moment, and only one robot in the hall can lift. One gets it, the other asks again
+  robots: {R02: 90, R03: 90, R05: 90, R06: 55}
+  tasks:
+    - [3, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [3, RCV-3, {pair: RCV-4, needs: lift, joint: 10, service: 8}]
+  expect: {helpers: 2}
+
+tile:
+  title: A broken tile on a main road. The first robot to see it tells all others; everybody drives around until maintenance reports the floor repaired
+  robots: {R01: 90, R02: 86, R03: 88, R04: 92, R05: 84, R06: 84, R07: 90, R08: 82}
+  tiles: [{lane: X2.F, at: .5, until_s: 200}]
+  tasks: [[3, TRN-1], [6, STO-C1W], [10, QA-1], [30, DSP-1], [235, TRN-2]]
+  expect: {reroutes: 1, hazards: 1}
+
+tile_at_bay:
+  title: A broken tile right in front of a charging bay. The robot sees it only after it has turned round, stops at once and gives its task back; another one does it
+  robots: {R02: 90, R06: 56}                      # R06 recharges first, so R02 gets the task
+  tiles: [{lane: APR-1.F, at: .49, until_s: 60}]
+  tasks: [[3, STO-B1W]]
+  expect: {hazards: 1, requeued: [T01]}
+
+tile_no_way:
+  title: A broken tile on the only lane to a station. The task has to wait until the floor is repaired
+  robots: {R02: 90, R04: 92, R05: 84, R07: 90}
+  tiles: [{lane: A1N.F, at: .75, until_s: 260}]
+  tasks: [[3, PNP-1], [20, RCV-2], [90, STO-B1W]]
+  expect: {hazards: 1, waits_for_clear: true}
+
+breakdown:
+  title: The drive of a robot fails on a busy road. It warns the others and asks them for a tow. The winner pulls it to the repair bay; after repair and a health check it bids for tasks again
+  robots: {R01: 88, R02: 90, R03: 84, R04: 92, R05: 86, R06: 85, R07: 90, R08: 82}
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks: [[3, QA-1, {service: 20}], [8, DSP-1], [14, STO-C1W], [75, RCV-2], [370, STO-B1W]]
+  limit_s: 1200
+  expect: {DISABLED: 1, recoveries: 1, reentries: 1}
+
+breakdown_middle:
+  title: A breakdown on the road between the rack blocks while several tasks are under way
+  robots: {R01: 90, R02: 86, R03: 91, R04: 88, R05: 84, R06: 92, R07: 83, R08: 89}
+  faults: [{lane: X2.F, at: .1, after_s: 10}]
+  tasks: [[3, TRN-1], [6, DSP-2], [12, STO-C2E], [20, RCV-3], [390, STO-B1W]]
+  limit_s: 1200
+  expect: {DISABLED: 1, recoveries: 1, reentries: 1}
+
+breakdown_aisle:
+  title: A breakdown in a one-way rack aisle. Until 27 December nobody could fetch the robot there. Now the tower turns in the junction at the open end, backs up to it and pulls it out the way the aisle leads
+  robots: {R01: 90, R02: 86, R03: 88, R04: 92, R05: 84, R06: 91, R07: 87, R08: 85}
+  faults: [{lane: A2S.F, at: .5, after_s: 5}]
+  tasks: [[3, STO-B1W], [15, STO-B1W], [20, STO-C1W], [30, RCV-2], [50, QA-1], [70, TRN-1]]
+  limit_s: 900
+  expect: {DISABLED: 1, recoveries: 1, reentries: 1}
+
+breakdown_at_work:
+  title: A robot breaks down in the middle of its work at a station. What it has done counts, the rest stays in the list as one record. The robot faces the station and blocks it; until 27 December nobody could fetch it there, now it is pulled out at its back
+  robots: {R01: 84, R02: 86, R03: 82, R04: 90, R05: 88, R06: 91, R07: 89, R08: 85}
+  faults: [{served_s: 14, task: T01}]
+  tasks: [[3, QA-1, {service: 40}], [20, RCV-2], [45, STO-C1W]]
+  limit_s: 900
+  expect: {DISABLED: 1, recoveries: 1, reentries: 1}
+
+anywhere:
+  title: Eight robots, three breakdowns one after another where no lane leads past the broken robot - at a receiving station, sideways at a rack in a one-way aisle, and in the middle of a turn. Each is towed to the repair bay and goes back to work
+  robots: {R01: 90, R02: 92, R03: 88, R04: 94, R05: 90, R06: 91, R07: 93, R08: 89}
+  faults: [{served_s: 3, task: T01}, {served_s: 3, task: T05, after_s: 200}, {oblique: true, after_s: 480}]
+  tasks: [[3, RCV-1], [6, STO-C1W], [9, QA-1], [12, DSP-1], [200, STO-B1W], [230, RCV-3], [260, PNP-1], [480, TRN-2], [490, STO-D2W], [500, RCV-2], [700, QA-2], [710, STO-A2E], [720, DSP-2]]
+  limit_s: 1800
+  expect: {DISABLED: 3, recoveries: 3, reentries: 3}
+
+drawbar_opens:
+  title: The drawbar opens on the way to the repair bay. Tower and towed robot stop at once, the place stays blocked, and the robot asks again
+  robots: {R01: 88, R02: 90, R03: 84, R04: 92, R05: 86, R06: 85, R07: 90, R08: 82}
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  drawbar_breaks_N: 33                           # the first tow needed up to 33 N when starting and in the bends
+  tasks: [[3, QA-1, {service: 20}], [8, DSP-1], [14, STO-C1W], [40, TRN-1]]
+  limit_s: 1200
+  expect: {DISABLED: 2, tow_broke: true}
+
+# ---------------------------------------------------------------- Phase 6: battery faults. The load and the missing readings are injected, the rest is the normal fleet
+
+drain_recovers:
+  title: A passing power drain. The robot goes home early, its load is measured in the bay, and it takes work again once the load is gone
+  robots: {R02: 72, R04: 80, R07: 80}
+  trouble: {R02: {drain: {from_s: 25, until_s: 130, W: 120}}}
+  tasks: [[3, STO-C2W], [5, STO-B1W], [7, QA-1], [215, STO-D2W], [217, STO-B2W], [219, QA-2]]
+  expect: {works_again: [R02]}
+
+shift:
+  title: One shift with everything at once. Eight robots with four kinds of controllers; one gets a passing power drain and works again later, one hands its job over, one needs a helper, a broken tile closes a road, one breaks down, is towed, repaired and works again
+  robots: {R01: 66, R02: 68, R03: 65, R04: 64, R05: 65, R06: 90, R07: 92, R08: 91}
+  trouble: {R02: {drain: {from_s: 70, until_s: 200, W: 90}}}
+  tiles: [{lane: X2.F, at: .5, from_s: 340}]
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks: [[3, RCV-2, {service: 20}], [8, QA-1, {service: 20}], [14, STO-C1W], [22, RCV-4], [50, PNP-1], [330, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}], [334, STO-C1W], [340, RCV-3], [346, STO-D2W], [390, STO-B1W]]
+  work: {T01: 330}
+  limit_s: 1500
+  expect: {handover: [T01], helpers: 1, hazards: 1, reroutes: 1, DISABLED: 1, recoveries: 1, reentries: 1, works_again: [R02]}
+
+gates_blocked:                                    # new in Phase 6.1
+  title: Both ways out of the charging yard get blocked. A robot breaks down in gate B, a tile is broken in gate A until 260 s. As soon as a way is open the robot is fetched, repaired and works again; no task may be lost
+  robots: {R01: 80, R02: 82, R03: 80, R04: 84, R05: 81, R06: 80, R07: 83, R08: 80}
+  tiles: [{lane: GATE-A.F, at: .5, from_s: 35, until_s: 260}]
+  faults: [{lane: GATE-B.F, at: .5, after_s: 0}]
+  tasks: [[3, QA-1], [5, RCV-1], [60, STO-C1W], [90, TRN-1], [120, PNP-1]]
+  limit_s: 1200
+  expect: {hazards: 1, DISABLED: 1, recoveries: 1, reentries: 1, waits_for_clear: true}      # until 27 December FAULT: 1, because at first nobody could fetch a robot out of a gate; that run stays a FAIL. The owner: whoever can be reached has to be fetched
+
+out_of_reach:                                     # new on 27 December, written before any run: the opposite of gates_blocked
+  title: A robot breaks down alone in the hall. After it left the yard, the floor of both gates broke over their whole width and is not repaired. Nobody can get to it; it stays where it is, asks for a person, and the tasks are reported as not reachable
+  robots: {R01: 80, R02: 82, R03: 80, R04: 84, R05: 81, R06: 80, R07: 83, R08: 80}
+  tiles:                                          # three in each gate of 2.4 m. The widest gap left is 0.50 m, a robot is 0.57 m wide
+    - {at: [7.2, 5.75], from_s: 40}
+    - {at: [7.8, 5.75], from_s: 40}
+    - {at: [8.4, 5.75], from_s: 40}
+    - {at: [11.6, 5.75], from_s: 40}
+    - {at: [12.2, 5.75], from_s: 40}
+    - {at: [12.8, 5.75], from_s: 40}
+  faults: [{served_s: 3, task: T01}]
+  tasks: [[3, RCV-1], [90, STO-C1W]]
+  limit_s: 900
+  expect: {hazards: 2, DISABLED: 1, FAULT: 1, refused_recoveries: 1, UNREACHABLE: [T01, T02]}
+
+yard_tow:                                         # new in Phase 6.1; the place of mixed_713
+  title: A robot breaks down in the yard on its way home. The tower has to pull it round the U-turn at the west end, the tightest turn of all tows
+  robots: {R01: 90, R02: 84, R03: 86, R04: 82}
+  faults: [{lane: APR-1.R, at: .65, after_s: 5}]
+  tasks: [[3, RCV-1], [4, QA-1], [5, STO-C1W], [6, TRN-1], [330, RCV-2]]
+  limit_s: 1200
+  expect: {DISABLED: 1, recoveries: 1, reentries: 1}
+
+drain_kinds:
+  title: Four battery faults at the same time. One robot has a load that stays, one a load that comes back, one a load that only shows while driving, one gets no readings
+  robots: {R01: 80, R03: 80, R05: 80, R07: 80, R06: 80, R08: 80}
+  trouble:
+    R01: {drain: {from_s: 20, W: 110}}
+    R03: {drain: [{from_s: 25, until_s: 75, W: 110}, {from_s: 285, until_s: 345, W: 110}]}
+    R05: {drain: {from_s: 15, until_s: 160, W: 90, driving_only: true}}
+    R07: {no_meter: {from_s: 45, until_s: 215}}
+  tasks: [[3, STO-C2W], [4, STO-B1W], [5, QA-1], [6, STO-D1W], [7, RCV-2], [8, DSP-1], [250, STO-C1W], [251, RCV-3], [252, STO-B2W], [253, QA-2], [254, DSP-2]]
+  expect: {stays_out: [R01], comes_back: [R03], needs_check: [R05], no_reading: [R07], works_again: [R03, R05, R07], may_be_fetched: 1}   # may_be_fetched: since 27 December, asked for by the owner: a robot that a load has emptied in its shelter may be fetched, if it then drives again
+
+
+# ---- Phase 7: docking by camera. All expectations were written on 28 December 2026 before anything of this had ever been run. Numbers under expect are "at least".
+docking_one:
+  title: One robot, one docking station. The tote stands where it should
+  robots: {R01: 90}
+  tasks: [[3, RCV-1D]]
+  expect: {docked: 1}
+
+docking_shifted:
+  title: The tote stands 5 cm and 4 degrees off. Nobody tells the robot; only its camera can
+  robots: {R01: 90}
+  totes: {RCV-1D: {"off": [0.03, 0.04, 4]}}
+  tasks: [[3, RCV-1D]]
+  expect: {docked: 1}
+
+docking_lost:
+  title: The view is blocked for 12 s in the middle of the approach. The robot backs up, finds the tote again and docks
+  robots: {R01: 90}
+  trouble: {R01: {dock_blind: [[8, 12]]}}
+  tasks: [[3, RCV-1D]]
+  expect: {docked: 1, dock_recovers: 1}
+
+docking_second_try:
+  title: The view stays blocked for the whole first docking. That one is given up, the second one works
+  robots: {R01: 90}
+  trouble: {R01: {dock_blind: [[4, 300]]}}
+  tasks: [[3, RCV-1D]]
+  expect: {docked: 1, dock_failed: 1}
+
+docking_missing:
+  title: There is no tote. The robot gives the task back and backs out every time, other work goes on, and in the end the task is closed with its reason
+  robots: {R01: 90, R03: 90}
+  totes: {RCV-1D: {missing: true}}
+  tasks: [[3, RCV-1D], [20, QA-1], [200, TRN-1]]
+  limit_s: 1800
+  expect: {UNREACHABLE: [T01], dock_failed: 6}
+
+docking_cancel:
+  title: The task is cancelled while the robot is docking. It stops, backs out from where it is and goes home; the next docking works
+  robots: {R01: 90}
+  tasks: [[3, RCV-1D, {cancel: 60}], [100, RCV-1D]]  # mid-action for all three point seeds; 70 s was already after seed 2 docked
+  limit_s: 1200
+  expect: {CANCELLED: [T01], dock_stopped: 1, docked: 1}
+
+docking_agent_dies:
+  title: The robot's own program dies in the middle of a docking. Nobody passes the lidar on to the docking supervisor any more, so it has to stop the robot by itself
+  robots: {R01: 90, R02: 90}
+  trouble: {R01: {dies_at_s: 58}}  # native mid-ALIGN: prior physical trace docked before 70 s
+  tasks: [[3, RCV-1D], [20, QA-1]]
+  expect: {any: true}                             # what counts: R01 stands still within 1 s, no contact (VALIDATION_PLAN_PHASE7.md, step 3)
+
+docking_two:
+  title: Two docking tasks at once, one robot with a camera. The second one waits in the list, the others do not take it
+  robots: {R01: 90, R02: 90, R03: 90}
+  tasks: [[3, RCV-1D], [4, RCV-1D], [10, RCV-1]]     # the third one is the same pad under its ordinary name: any robot, no camera
+  limit_s: 1200
+  expect: {docked: 2}
+
+docking_low:
+  title: The work at the docking station takes far longer than announced. The robot leaves before its battery gets low, charges, docks again and finishes
+  robots: {R01: 64}
+  tasks: [[3, RCV-1D, {service: 15}]]
+  work: {T01: 320}  # predeclared native reserve stimulus: original 280s finished before leaving was necessary
+  limit_s: 1500
+  expect: {requeued: [T01], recharge: true, docked: 2}
+
+docking_fleet:
+  title: Eight robots with everything at once, and two of the jobs need a docking. One needs a helper, one drive fails, a tile breaks
+  robots: {R01: 90, R02: 88, R03: 85, R04: 84, R05: 85, R06: 90, R07: 92, R08: 91}
+  tiles: [{lane: X2.F, at: .5, from_s: 300}]
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks:
+    - [3, RCV-1D]
+    - [8, QA-1, {service: 20}]                    # on this way a drive fails
+    - [14, STO-C1W]
+    - [22, RCV-4]
+    - [50, PNP-1]
+    - [60, RCV-1]                                 # the pad where R01 is docking or has just been
+    - [250, RCV-1D]
+    - [290, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [294, STO-C1W]                              # on this way the tile turns up
+  limit_s: 1500
+  expect: {docked: 2, helpers: 1, DISABLED: 1, recoveries: 1, reentries: 1}
+
+
+# ---- Phase 8: real loads. All expectations were written on 28 December 2026 before anything of this had ever been run. Numbers under expect are "at least". Limits for the loads: config/payload.yaml.
+docking_dispatch:
+  title: One robot docks at the dispatch station, without any load. This pad is new for the camera; Phase 7 only ever docked at RCV-1D
+  robots: {R01: 90}
+  tasks: [[3, DSP-1D]]
+  expect: {docked: 1}
+
+load_store:
+  title: Goods in. A load is taken at receiving and stored in rack A1
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  expect: {docked: 1, taken: 1, placed: 1}
+
+load_dispatch:
+  title: Goods out. A load is taken from rack A1 and set down at dispatch
+  robots: {R01: 90}
+  loads: {KLT-1: STO-A1E}
+  tasks: [[3, STO-A1E, {load: KLT-1, to: DSP-1D}]]
+  expect: {docked: 1, taken: 1, placed: 1}
+
+load_chain:
+  title: The same load goes in and out again. Both tasks arrive at once; the second one has to wait until the first is done. Another robot works meanwhile
+  robots: {R01: 90, R02: 90}
+  loads: {KLT-1: RCV-1D}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [5, STO-A1E, {load: KLT-1, to: DSP-1D}], [10, QA-1]]
+  limit_s: 1800
+  expect: {docked: 2, taken: 2, placed: 2}
+
+load_missing:
+  title: The books say that there is a load, but the rails are empty. The robot leaves its fork in and gives the task back every time; other work goes on, and in the end the task is closed with its reason
+  robots: {R01: 90, R03: 90}
+  loads: {KLT-1: {at: RCV-1D, missing: true}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [20, QA-1], [200, TRN-1]]
+  limit_s: 1800
+  expect: {UNREACHABLE: [T01], docked: 3, handling_failed: 3}
+
+load_misaligned:
+  title: The load stands 14.5 cm too far to the side, on one rail only. The robot must not touch it
+  robots: {R01: 90}
+  loads: {KLT-1: {at: RCV-1D, "off": [0, 0.145, 0]}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  limit_s: 1800
+  expect: {UNREACHABLE: [T01], docked: 3, handling_failed: 3}
+
+load_heavy:
+  title: The load weighs 9 kg, 3 kg more than allowed. The robot notices it while lifting, puts it back and gives the task back
+  robots: {R01: 90}
+  loads: {KLT-1: {at: RCV-1D, kg: 9}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  limit_s: 1800
+  expect: {UNREACHABLE: [T01], docked: 3, handling_failed: 3}
+
+load_fork_jam:
+  title: The fork stops half-way on its way out. It comes in again, and the second try works
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D}
+  fork_faults: {R01: {jam_out: 0.4, times: 1}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  expect: {docked: 1, handling_failed: 1, taken: 1, placed: 1}
+
+load_release_jam:
+  title: The fork does not go down when it should set the load down. The load comes back onto the deck, and the second try works
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D}
+  fork_faults: {R01: {jam_down: true, times: 1}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  expect: {docked: 1, handling_failed: 1, taken: 1, placed: 1}
+
+load_lost:
+  title: Something pushes the load off the robot on the road. The robot stops, tells everybody the place and asks for a person; the task has failed, other work goes on
+  robots: {R01: 90, R02: 90}
+  loads: {KLT-1: RCV-1D}
+  fork_faults: {R01: {shove_s: 8}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [20, QA-1]]
+  expect: {docked: 1, taken: 1, FAILED: [T01], FAULT: 1, load_lost: 1, lost: [KLT-1]}
+
+load_cancel:
+  title: The task is cancelled 20 s after the load was taken. The robot comes home with it, and a task of its own (RET-T01) brings it back to where it came from
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E, cancel_loaded: 20}]]
+  limit_s: 1200
+  expect: {CANCELLED: [T01], docked: 2, taken: 1, placed: 1}
+
+load_blocked:
+  title: A tile breaks in the aisle while the robot is taking the load. It sees the tile on the way, comes home with the load, and delivers it after the floor is repaired
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D}
+  tiles: [{lane: A1S.F, at: .1, from_s: 80, until_s: 420}]      # from_s: after it has passed the gate, long before it leaves the pad
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  limit_s: 1500
+  expect: {docked: 1, taken: 1, placed: 1, hazards: 1, reroutes: 2, requeued: [T01], waits_for_clear: true}
+
+load_low:
+  title: While the robot takes the load, its battery empties much faster for a minute. The way to the rack would end below the reserve, so it comes home with the load, charges and brings it later
+  robots: {R01: 75}
+  loads: {KLT-1: RCV-1D}
+  trouble: {R01: {drain_handling: {W: 150, for_s: 60}}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  limit_s: 1500
+  expect: {docked: 1, taken: 1, placed: 1, requeued: [T01], recharge: true}
+
+load_agent_dies:
+  title: The robot's own program dies 12 s after it has taken the load. The robot has to stand still by itself; nobody else may be sent for this load, other work goes on
+  robots: {R01: 90, R02: 90}
+  loads: {KLT-1: RCV-1D}
+  trouble: {R01: {dies_loaded_s: 12}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [20, QA-1]]
+  expect: {docked: 1, taken: 1, FAILED: [T01], FAULT: 1}
+
+load_breakdown:
+  title: The drive fails on the road with the load on board. The robot is towed to repair with its load, comes back and then delivers it itself
+  robots: {R01: 90, R02: 90, R03: 88, R05: 86}
+  loads: {KLT-1: RCV-1D}
+  faults: [{lane: S1.F, at: .5, robot: R01}]
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [20, QA-1]]
+  limit_s: 1500
+  expect: {docked: 1, taken: 1, placed: 1, DISABLED: 1, recoveries: 1, reentries: 1}
+
+load_occupied:
+  title: Somebody has put another load into the slot, and the books do not know it. The robot does not set its load down on top. It comes home with it every time, and in the end the task is closed with its reason
+  robots: {R01: 90}
+  loads: {KLT-1: RCV-1D, KLT-X: {at: STO-A1E, unknown: true}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}]]
+  limit_s: 1800
+  expect: {UNREACHABLE: [T01], docked: 1, taken: 1, handling_failed: 3}
+
+load_fleet:
+  title: Eight robots with everything at once. Two of the jobs move a real load. One needs a helper, one drive fails, a tile breaks
+  robots: {R01: 90, R02: 88, R03: 85, R04: 84, R05: 85, R06: 90, R07: 92, R08: 91}
+  loads: {KLT-1: RCV-1D}
+  tiles: [{lane: X2.F, at: .5, from_s: 300}]
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks:
+    - [3, RCV-1D, {load: KLT-1, to: STO-A1E}]
+    - [8, QA-1, {service: 20}]                    # on this way a drive fails
+    - [14, STO-C1W]
+    - [22, RCV-4]
+    - [50, PNP-1]
+    - [60, RCV-1]                                 # the pad where R01 is docking or has just been
+    - [250, STO-A1E, {load: KLT-1, to: DSP-1D}]
+    - [290, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [294, STO-C1W]                              # on this way the tile turns up
+  limit_s: 1800
+  expect: {docked: 2, taken: 2, placed: 2, helpers: 1, DISABLED: 1, recoveries: 1, reentries: 1}
+
+
+# ---- Phase 9: everything together, eight robots. All expectations were written on 28 December 2026 before anything of this had ever been run.
+integration_day:
+  title: One working day. A load leaves the store for dispatch, then another one is received and stored in the slot that has become free. Ordinary work, a job for two robots and charging go on beside it
+  robots: {R01: 90, R02: 85, R03: 80, R04: 88, R05: 84, R06: 30, R07: 90, R08: 86}
+  loads: {KLT-1: RCV-1D, KLT-2: STO-A1E}
+  tasks:
+    - [3, STO-A1E, {load: KLT-2, to: DSP-1D}]
+    - [5, RCV-1D, {load: KLT-1, to: STO-A1E}]     # has to wait: the slot is taken, and only one robot has a fork
+    - [10, RCV-2]
+    - [14, STO-C1W, {prio: 2, due: 260}]
+    - [20, QA-1]
+    - [30, PNP-1]
+    - [50, DSP-2]
+    - [120, TRN-1, {pair: TRN-2, needs: lift, joint: 12, service: 8}]
+    - [200, RCV-4]
+    - [260, STO-D1W]
+    - [300, QA-2]
+  limit_s: 1800
+  expect: {docked: 2, taken: 2, placed: 2, helpers: 1, recharge: true}
+
+integration_traffic:
+  title: Twelve tasks within 40 s, all in the west of the hall, and one road is closed. Nobody may block anybody for good
+  robots: {R01: 90, R02: 88, R03: 92, R04: 86, R05: 90, R06: 84, R07: 91, R08: 87}
+  closed: [N2]
+  tasks: [[3, RCV-1], [4, RCV-2], [5, RCV-3], [6, RCV-4], [9, STO-A1E], [12, STO-B1W], [16, STO-A2E], [20, STO-B2W], [25, RCV-1], [30, RCV-3], [36, STO-B1W], [40, STO-A2E]]
+  limit_s: 1500
+  expect: {}
+
+integration_faults:
+  title: A bad day. One robot loses power faster for a while, a tile breaks in a gate, a drive fails and the robot is towed and repaired, the view is blocked in the middle of a docking, and a load is not released at once
+  robots: {R01: 90, R02: 80, R03: 85, R04: 88, R05: 86, R06: 90, R07: 92, R08: 90}
+  loads: {KLT-1: RCV-1D}
+  fork_faults: {R01: {jam_down: true, times: 1}}
+  trouble: {R01: {dock_blind: [[8, 12]]}, R02: {drain: {from_s: 70, until_s: 200, W: 90}}}
+  tiles: [{lane: GATE-A.F, at: .5, from_s: 50, until_s: 260}]
+  faults: [{lane: S2.F, at: .1, after_s: 10}]
+  tasks:
+    - [3, RCV-1D, {load: KLT-1, to: STO-A1E}]
+    - [8, QA-1, {service: 20}]                    # on this way a drive fails
+    - [14, STO-C1W]
+    - [60, RCV-2]                                 # on this way the tile turns up
+    - [90, TRN-1]
+    - [120, PNP-1]
+    - [330, STO-B1W]
+  limit_s: 1800
+  expect: {docked: 1, dock_recovers: 1, taken: 1, placed: 1, handling_failed: 1, hazards: 1, DISABLED: 1, recoveries: 1, reentries: 1}
+
+integration_wrong_books:
+  title: The books are wrong twice. There is no tote at the dispatch station and no load at receiving. Both tasks are closed with their reasons, all other work is done
+  robots: {R01: 90, R02: 85, R03: 88, R04: 86, R05: 90, R06: 84, R07: 91, R08: 87}
+  totes: {DSP-1D: {missing: true}}
+  loads: {KLT-1: {at: RCV-1D, missing: true}}
+  tasks: [[3, DSP-1D], [5, RCV-1D, {load: KLT-1, to: STO-A1E}], [10, QA-1], [20, STO-C1W], [40, RCV-3], [200, TRN-1]]
+  limit_s: 2700
+  expect: {UNREACHABLE: [T01, T02], dock_failed: 6, docked: 3, handling_failed: 3}
+
+integration_agent_dies:
+  title: All eight robots are at work when the program of one of them dies. Its task goes to another robot, the load is delivered all the same
+  robots: {R01: 90, R02: 88, R03: 92, R04: 86, R05: 90, R06: 84, R07: 91, R08: 87}
+  loads: {KLT-1: RCV-1D}
+  trouble: {R05: {dies_at_s: 60}}
+  tasks: [[3, RCV-1D, {load: KLT-1, to: STO-A1E}], [5, QA-1], [7, STO-C1W], [9, PNP-1], [11, TRN-1], [13, DSP-2], [15, RCV-3], [17, STO-D1W]]
+  limit_s: 1500
+  expect: {FAULT: 1, docked: 1, taken: 1, placed: 1}
+
+
+# Random streams for the comparison of the two ways to choose a robot. NAME_SEED, e.g. light_1, congested_2; any seed works. Same seed = same tasks, stations, deadlines and batteries.
+streams:
+  light: {tasks: 9, gap_s: 32, battery: [60, 100]}
+  congested: {tasks: 14, gap_s: 8, battery: [45, 100]}
+  freight: {tasks: 9, gap_s: 25, battery: [60, 100], freight: true}      # Phase 9: two of the tasks move the same real load, in and out
+  mixed: {tasks: 12, gap_s: 12, battery: [45, 100], trouble: true, fault_lanes: [S2.F, S3.F, X2.F, X3.R, N2.R, N3.R, E1.F, E2.F], tile_lanes: [X2.F, X3.F, S3.R, N3.F, E1.R], joint: [[RCV-1, RCV-2], [TRN-1, TRN-2], [QA-1, QA-2]]}

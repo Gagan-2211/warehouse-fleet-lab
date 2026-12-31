@@ -1,0 +1,378 @@
+{
+  "original_validated_runtime_manifest_sha256": "6a03ddcb739caa0bfed03584464fa35d33a6806773f4eec7377eeb8f54935dda",
+  "validated_declared_files": 55,
+  "unchanged_public_declared_files": 53,
+  "package_specific_docking_source_hashes_verified": 22,
+  "public_changes": [
+    {
+      "path": "config/measured.json",
+      "reason": "remove private historical absolute source path only; all controller numeric factors identical"
+    },
+    {
+      "path": "scripts/compare_auction.py",
+      "reason": "replace historical private path with optional relative path/environment setting; Phase9 statistical functions unchanged"
+    },
+    {
+      "path": "scripts/test_all.sh",
+      "reason": "omit historical 17-group harness requiring unpublished private phase reference data and append-only journal; separate public smoke suite, no false claim of full rerun"
+    }
+  ],
+  "excluded_legacy_entrypoints": [
+    "ablate_recharge.py",
+    "before.sh",
+    "before_after.py",
+    "blocks.py",
+    "calibrate.py",
+    "chain.sh",
+    "chain2.sh",
+    "drain_study.py",
+    "faults.py",
+    "identity.py",
+    "journal.py",
+    "meter_noise.py",
+    "native_and_point.py",
+    "old_projects.py",
+    "passed_over.py",
+    "plots.py",
+    "point_batches.sh",
+    "rehearse.py",
+    "report.py",
+    "series.sh",
+    "shelter_study.py",
+    "test_all.sh",
+    "test_shutdown.py"
+  ],
+  "runtime_manifest_rows": [
+    {
+      "relative_path": "config/benchmark.yaml",
+      "validated_source_sha256": "31ab3acd12a7c7b1dcdfae21ed9fb134f5294460b60aa5c2d96542bd07616e02",
+      "public_source_sha256": "31ab3acd12a7c7b1dcdfae21ed9fb134f5294460b60aa5c2d96542bd07616e02",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/docking.yaml",
+      "validated_source_sha256": "07ad27f87bf056bb508530b28421e0f429b44ee2cf38d098837af2086fd09f85",
+      "public_source_sha256": "07ad27f87bf056bb508530b28421e0f429b44ee2cf38d098837af2086fd09f85",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/fleet.yaml",
+      "validated_source_sha256": "b0e215153828b72273b86602d2e037dff0294b68ae7d88a487af8617c15b95af",
+      "public_source_sha256": "b0e215153828b72273b86602d2e037dff0294b68ae7d88a487af8617c15b95af",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/hub.yaml",
+      "validated_source_sha256": "a1935d253f24fdb493818b430702a8f1756494127d7f7949f2829f18d24b5d37",
+      "public_source_sha256": "a1935d253f24fdb493818b430702a8f1756494127d7f7949f2829f18d24b5d37",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/measured.json",
+      "validated_source_sha256": "27b02cce6d14ee72ba5b22b5bce23e12e04d4f4af9e436172e6bee15bfa6fd18",
+      "public_source_sha256": "0d89b9107ac60a595da036b3fc902593f0e159720c23d340a8cfa93a29182109",
+      "status": "PUBLIC_METADATA_ONLY_CHANGE"
+    },
+    {
+      "relative_path": "config/native_plan.txt",
+      "validated_source_sha256": "4b96753440bb400c1aa2f2eefe44733915234d4730f9f2a67ec7dd553b217696",
+      "public_source_sha256": "4b96753440bb400c1aa2f2eefe44733915234d4730f9f2a67ec7dd553b217696",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/payload.yaml",
+      "validated_source_sha256": "ca6d7a2825d17cadba08398015448646f4732826ec60b22a02adb16a0d017063",
+      "public_source_sha256": "ca6d7a2825d17cadba08398015448646f4732826ec60b22a02adb16a0d017063",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/scenarios.yaml",
+      "validated_source_sha256": "0edeba1a6bb43357e513101f347fc735f23de2451146b81df0de553aade3e44b",
+      "public_source_sha256": "0edeba1a6bb43357e513101f347fc735f23de2451146b81df0de553aade3e44b",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "config/waiting.json",
+      "validated_source_sha256": "15f57c26e505a26847667e9885f716b4cab60f57df012f4a1a4f6224b12f492c",
+      "public_source_sha256": "15f57c26e505a26847667e9885f716b4cab60f57df012f4a1a4f6224b12f492c",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "launch/fleet.launch.py",
+      "validated_source_sha256": "160ac066cc2e73bd7fb3c74faa1b7e4125938eac1374f6583b8ecdeafef81796",
+      "public_source_sha256": "160ac066cc2e73bd7fb3c74faa1b7e4125938eac1374f6583b8ecdeafef81796",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/agent.py",
+      "validated_source_sha256": "8be1ad68ff2bff1c104701bab5260b687a7719a4ea172185ee1429125de3d3cc",
+      "public_source_sha256": "8be1ad68ff2bff1c104701bab5260b687a7719a4ea172185ee1429125de3d3cc",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/audit.py",
+      "validated_source_sha256": "2e4302b10bbe08d00d76caf6f5a87856530efeb80f1b1f2a5f6499de1e6dd069",
+      "public_source_sha256": "2e4302b10bbe08d00d76caf6f5a87856530efeb80f1b1f2a5f6499de1e6dd069",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/benchmark.py",
+      "validated_source_sha256": "71ef8751ca051796a918ac3ad2c725f8fdb3c3b825fb438c3a5ff99b8c1fba24",
+      "public_source_sha256": "71ef8751ca051796a918ac3ad2c725f8fdb3c3b825fb438c3a5ff99b8c1fba24",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/board.py",
+      "validated_source_sha256": "5e4d555908e2ed0679ba7b2d141ad070b768ee2adf0c9a9b2455e328a1688d55",
+      "public_source_sha256": "5e4d555908e2ed0679ba7b2d141ad070b768ee2adf0c9a9b2455e328a1688d55",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/check_handling.py",
+      "validated_source_sha256": "3f4fcc413872875e6e8a81b904f579b53a221f86008384c4b1e254a27be8dc2f",
+      "public_source_sha256": "3f4fcc413872875e6e8a81b904f579b53a221f86008384c4b1e254a27be8dc2f",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/dashboard.py",
+      "validated_source_sha256": "9f553ea364c7e32d6ead72ea9b272e0d77b0e525cfeaeaf0f6867ead2677b382",
+      "public_source_sha256": "9f553ea364c7e32d6ead72ea9b272e0d77b0e525cfeaeaf0f6867ead2677b382",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/docking.py",
+      "validated_source_sha256": "9de52d6c23728236427d9967856366bf9f0871557957e5f2f8d4ca9872304332",
+      "public_source_sha256": "9de52d6c23728236427d9967856366bf9f0871557957e5f2f8d4ca9872304332",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/env.sh",
+      "validated_source_sha256": "485d2b83143f59e774dd7596755987af60e76cc4effc05cde79bc28b3cba3725",
+      "public_source_sha256": "485d2b83143f59e774dd7596755987af60e76cc4effc05cde79bc28b3cba3725",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/hub.py",
+      "validated_source_sha256": "31b191a20a4a1eb89742a2dd961ba813ab92ecfe0ea045def72716362d2afb30",
+      "public_source_sha256": "31b191a20a4a1eb89742a2dd961ba813ab92ecfe0ea045def72716362d2afb30",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/isolation.py",
+      "validated_source_sha256": "49ba739a6750cfdcbc32d90628dfec593c704b81f2baf96972f367886754b659",
+      "public_source_sha256": "49ba739a6750cfdcbc32d90628dfec593c704b81f2baf96972f367886754b659",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/launch.sh",
+      "validated_source_sha256": "eeb719e439d9479703c2e7b39605c48410140df66bd97df7348c3cbe04f1607e",
+      "public_source_sha256": "eeb719e439d9479703c2e7b39605c48410140df66bd97df7348c3cbe04f1607e",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/load.py",
+      "validated_source_sha256": "c117ef1b896619c8d49358810b66e36c90b19b312ebf402d5bf1a207569a8b7c",
+      "public_source_sha256": "c117ef1b896619c8d49358810b66e36c90b19b312ebf402d5bf1a207569a8b7c",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/localization_receiver.py",
+      "validated_source_sha256": "42610e008e0d38955d2b4e2054dd28fd5b7f5e4ccad154aa2ecb1adf8dc1759b",
+      "public_source_sha256": "42610e008e0d38955d2b4e2054dd28fd5b7f5e4ccad154aa2ecb1adf8dc1759b",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/make_run.py",
+      "validated_source_sha256": "139194fedf6fac181e13d06137e63651c8945466b79b667b34ef72691767e394",
+      "public_source_sha256": "139194fedf6fac181e13d06137e63651c8945466b79b667b34ef72691767e394",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/market.py",
+      "validated_source_sha256": "63b0bf888daa1dfe1c964feb2a0cbc9cfc4f8f68f5509656412c1de4ab6ccc25",
+      "public_source_sha256": "63b0bf888daa1dfe1c964feb2a0cbc9cfc4f8f68f5509656412c1de4ab6ccc25",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/native_run.sh",
+      "validated_source_sha256": "39204d23103fe58dda0c91b6ebb5c315b75e6db012ffdfc73badd0a9bd7cbdf3",
+      "public_source_sha256": "39204d23103fe58dda0c91b6ebb5c315b75e6db012ffdfc73badd0a9bd7cbdf3",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/outlook.py",
+      "validated_source_sha256": "1fcc03075d88ed1e9831678c7de8737e6e96b5294fc853684f5d40f4a27fe22d",
+      "public_source_sha256": "1fcc03075d88ed1e9831678c7de8737e6e96b5294fc853684f5d40f4a27fe22d",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/pause_finished_world.sh",
+      "validated_source_sha256": "e7efced4f294376c0bd6ade371a35ecfcaf890b67a664c88347eda2d96e29f0c",
+      "public_source_sha256": "e7efced4f294376c0bd6ade371a35ecfcaf890b67a664c88347eda2d96e29f0c",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/payload.py",
+      "validated_source_sha256": "049bceffddb271ecd02f93881b505ff601b6e8aabe85730cb7927714cc16f8c5",
+      "public_source_sha256": "049bceffddb271ecd02f93881b505ff601b6e8aabe85730cb7927714cc16f8c5",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/peers.py",
+      "validated_source_sha256": "d3eb7ffc85e4f1e3f666c33fa26748294149d434e08d47d0b7d5068230158bb7",
+      "public_source_sha256": "d3eb7ffc85e4f1e3f666c33fa26748294149d434e08d47d0b7d5068230158bb7",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/quiesce_navigation.py",
+      "validated_source_sha256": "a16b04f1cd8e7c048b074e927c91cd912f6e67c0616f1e733dc6c4d8e4161ad9",
+      "public_source_sha256": "a16b04f1cd8e7c048b074e927c91cd912f6e67c0616f1e733dc6c4d8e4161ad9",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/routes.py",
+      "validated_source_sha256": "0127e411103dd45e68f3542b389b07f318b941dadc28f1fd69bc97dd69398754",
+      "public_source_sha256": "0127e411103dd45e68f3542b389b07f318b941dadc28f1fd69bc97dd69398754",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/scenarios.py",
+      "validated_source_sha256": "84f63af5b08ce09b611bd7ea826daa7786686210e6e809c458619d3542443901",
+      "public_source_sha256": "84f63af5b08ce09b611bd7ea826daa7786686210e6e809c458619d3542443901",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/score.py",
+      "validated_source_sha256": "cd3917d904863382b77269db10006d1a536741c8b81c94e52b2e06737fbb1dbc",
+      "public_source_sha256": "cd3917d904863382b77269db10006d1a536741c8b81c94e52b2e06737fbb1dbc",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/sim.py",
+      "validated_source_sha256": "8d9fba46da5fe6d5df265c014c7be27337e4bd7151cd21887036fff1cbd3eb96",
+      "public_source_sha256": "8d9fba46da5fe6d5df265c014c7be27337e4bd7151cd21887036fff1cbd3eb96",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_all.sh",
+      "validated_source_sha256": "c7ef006aa9387517fcebde26db76ac245d5dcf67a5831726256a54d31952d82a",
+      "public_source_sha256": null,
+      "status": "OMITTED_HISTORICAL_HARNESS"
+    },
+    {
+      "relative_path": "scripts/test_board.py",
+      "validated_source_sha256": "166fcff3fae6688025da74616a34ded49ce373846b4a53337dd351324152638b",
+      "public_source_sha256": "166fcff3fae6688025da74616a34ded49ce373846b4a53337dd351324152638b",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_camera.py",
+      "validated_source_sha256": "b008921e18c057721df7d97fda26a08f1731bc35939419d8b23b22d5aed249cc",
+      "public_source_sha256": "b008921e18c057721df7d97fda26a08f1731bc35939419d8b23b22d5aed249cc",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_contact_material.py",
+      "validated_source_sha256": "7ec3e84dc12086b36f0d9655c76b7f086d5769d24762490da4f93d3342037789",
+      "public_source_sha256": "7ec3e84dc12086b36f0d9655c76b7f086d5769d24762490da4f93d3342037789",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_parking.cpp",
+      "validated_source_sha256": "0bf891c37c4926a29185c44b006c9942302c8c17f78ba3f0ddface865c040aeb",
+      "public_source_sha256": "0bf891c37c4926a29185c44b006c9942302c8c17f78ba3f0ddface865c040aeb",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_payload.py",
+      "validated_source_sha256": "972b593799199aeb271575587c79a824f97c7c344d6e46baa62c84864feb5da7",
+      "public_source_sha256": "972b593799199aeb271575587c79a824f97c7c344d6e46baa62c84864feb5da7",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_rail_topics_ros.py",
+      "validated_source_sha256": "b074ba51f7c2e5b634a9632f88a1bd32d6b28ad74112f0ce97fbb5a558bd4b50",
+      "public_source_sha256": "b074ba51f7c2e5b634a9632f88a1bd32d6b28ad74112f0ce97fbb5a558bd4b50",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_retention_sdf.py",
+      "validated_source_sha256": "39185c80c168495a2312119be0dc0d415a6c70a7e54f42e42a17d9a639e26caf",
+      "public_source_sha256": "39185c80c168495a2312119be0dc0d415a6c70a7e54f42e42a17d9a639e26caf",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_stops.py",
+      "validated_source_sha256": "5c8e3aa6216456d92bef5c1a73107da88a13f3aafb9138feed9e46a5e504db40",
+      "public_source_sha256": "5c8e3aa6216456d92bef5c1a73107da88a13f3aafb9138feed9e46a5e504db40",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/test_support_sdf.py",
+      "validated_source_sha256": "b9023bacc197eef607e73ad0da348034b96ef69299eb9078f4bbb425b7d183f8",
+      "public_source_sha256": "b9023bacc197eef607e73ad0da348034b96ef69299eb9078f4bbb425b7d183f8",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "scripts/traffic.py",
+      "validated_source_sha256": "cfbd04399470034ed45149f33be074ae57b43f0dc4e1b609aae1e53ebc007351",
+      "public_source_sha256": "cfbd04399470034ed45149f33be074ae57b43f0dc4e1b609aae1e53ebc007351",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/DOCKING_LAB_SHA256SUMS",
+      "validated_source_sha256": "92e5e7675502e5651697c3b1110b5b55df672841c9c55f1d15a572f38b2417b4",
+      "public_source_sha256": "92e5e7675502e5651697c3b1110b5b55df672841c9c55f1d15a572f38b2417b4",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/CMakeLists.txt",
+      "validated_source_sha256": "3e3c310c876068191a45b0bcff34d499c51bc116a1fb71503c03be8acf2e5b9c",
+      "public_source_sha256": "3e3c310c876068191a45b0bcff34d499c51bc116a1fb71503c03be8acf2e5b9c",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/include/fleet_control/driver.hpp",
+      "validated_source_sha256": "6f5014c7d094da1026b427e1e23fba110bd038c769cd9097b519bf161a664f01",
+      "public_source_sha256": "6f5014c7d094da1026b427e1e23fba110bd038c769cd9097b519bf161a664f01",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/plugins/drive_lease.hpp",
+      "validated_source_sha256": "bb7dba2b8a93fffad81be18c51e55b5b2ea50f7a3ba1edeb70d9167b241f3080",
+      "public_source_sha256": "bb7dba2b8a93fffad81be18c51e55b5b2ea50f7a3ba1edeb70d9167b241f3080",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/plugins/handler.cpp",
+      "validated_source_sha256": "b28c5296bbcefddfb7b6b6c7067cbc9d222bf6d557823307b52d6373c49b49ba",
+      "public_source_sha256": "b28c5296bbcefddfb7b6b6c7067cbc9d222bf6d557823307b52d6373c49b49ba",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/plugins/parking.hpp",
+      "validated_source_sha256": "c0277a8b7299d99b5e3b591e34f6ef00ce104955d233679418bf82b45ae92044",
+      "public_source_sha256": "c0277a8b7299d99b5e3b591e34f6ef00ce104955d233679418bf82b45ae92044",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/plugins/stop_isolation.hpp",
+      "validated_source_sha256": "e668afc867f347ba4ab77446249b35a71c5bc43935c9f5216ea9abdb033f9efb",
+      "public_source_sha256": "e668afc867f347ba4ab77446249b35a71c5bc43935c9f5216ea9abdb033f9efb",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/plugins/tow.cpp",
+      "validated_source_sha256": "cf805d321acb8ad8cae8d40fd884d1adda82f5be0e8aeefc6d8206c7b418a59f",
+      "public_source_sha256": "cf805d321acb8ad8cae8d40fd884d1adda82f5be0e8aeefc6d8206c7b418a59f",
+      "status": "UNCHANGED"
+    },
+    {
+      "relative_path": "src/fleet_control/src/lane_controller.cpp",
+      "validated_source_sha256": "d53676bd45e7ca8957e2f307c016a1e28f96ad0d8b63db25ed46d60887e2efaa",
+      "public_source_sha256": "d53676bd45e7ca8957e2f307c016a1e28f96ad0d8b63db25ed46d60887e2efaa",
+      "status": "UNCHANGED"
+    }
+  ],
+  "native_retest_of_public_packaging": "NOT RUN. All reported native results are historical verified simulation evidence on original source revisions; public metadata and packaging changes are not a fresh native validation."
+}

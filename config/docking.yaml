@@ -1,0 +1,44 @@
+# Phase 7: docking by camera. The robot drives to the approach point of a pad as before; from there the docking supervisor of ~/warehouse_docking_lab (copied unchanged to src/wdl_*)
+# finds the tote in its own depth images and drives the last straight. Nothing here is ever a true pose for the robots: the tote's place below is only the nominal one, used to build the world.
+# A docking station is a second name for an existing pad. Scenarios that do not name it get exactly the routes, bids and robots of Phase 6.1.
+
+stations:                # More pads are more lines here, nothing else
+  RCV-1D: {pad: RCV-1, load: IN-1A, tote: [3.10, 11.2, 180]}      # load: the pallet whose crates are replaced by the tote. tote: centre and heading (the way the docked robot looks); 0.95 m in front of it is the pad's own work pose
+  DSP-1D: {pad: DSP-1, load: OUT-1A, tote: [36.70, 9.9, 0]}        # new in Phase 8: dispatch of loads (config/payload.yaml). The same tote as a landmark, seen from the other side of the hall
+
+robots: [R01]            # carry the camera, one pose estimator and one docking supervisor each. The others decline tasks at docking stations with code "skill"
+active: 1                # so many docking tasks may be under way at once, because every one needs a rendered camera and pose estimation. The others wait in the hub's list, not on the road
+tries: 2                 # dockings per trip (each with the supervisor's own recoveries) before the task goes back to the hub
+plan_s: 20               # s added to every forecast for finding the tote and aligning. ESTIMATE from the lab's runs (35 s in the middle, with its own approach drive); to be fitted to the first native runs
+
+guard:                   # checked by the robot's own program with its own localisation while the supervisor drives. Outside: the docking is stopped
+  side_m: 0.20           # to either side of the straight from the approach point to the pad: the floor reserved for this robot allows 0.35 m for localisation and tracking of two robots
+  end_m: 0.15            # beyond either end of it
+  limit_s: 90
+  stop_s: 3              # a supervisor that has not answered to a stop after this time: the robot is out for good
+
+limits:                  # for the scorer, from true poses. The lab's own pass limits, declared before the first run; do not loosen them to get a pass
+  position_m: 0.05
+  heading_deg: 5
+  hold_s: 1.0
+
+supervisor:              # parameters of wdl_docking that differ from its defaults
+  standoff: 0.95         # as in the lab
+  min_clearance: 0.50    # lab 0.36. Lidar distance from the robot's centre; the fleet's limit is 0.45 m, the planned distance to the pallet 0.65 m
+
+camera:                  # SIMULATED depth camera on the front of the tower, inside the body radius. The lab's stood at 0.99 m; here the robot is only 0.85 m high. NOT YET TESTED from this height
+  x: 0.21
+  z: 0.79
+  pitch: 0.53            # rad, down
+  hfov: 1.0998           # with 640 x 480 the lab's focal length of 522 pixels
+  width: 640
+  height: 480
+  far: 8.0
+  triggered: true        # one picture per request, and requests come only while docking: no picture, no estimation. false: 10 pictures a second all the time, if Gazebo's trigger does not work for depth cameras
+  noise: 1.0             # the lab's added sensor noise, 1.2 mm + 1.9 mm/m2 (z - 0.4)2 ...
+  dropout: 0.05          # ... and missing pixels
+
+tote:                    # boxes [cx, cy, cz, sx, sy, sz], origin in the middle of the body, x = the way the docked robot looks. The same numbers as in the lab's tote.yaml and in ToteParams of src/wdl_perception
+  body: [0.00, 0.00, 0.00, 0.40, 0.60, 0.28]
+  step: [-0.08, 0.17, 0.19, 0.20, 0.22, 0.10]
+  lip: [-0.23, -0.18, -0.04, 0.06, 0.16, 0.12]

@@ -1,0 +1,21 @@
+{
+ "typical": [
+  0.0,
+  0.4326,
+  2.5045,
+  1.9553
+ ],
+ "worst": [
+  20.125,
+  0.0,
+  12.275,
+  10.7539
+ ],
+ "inputs": [
+  "constant s",
+  "phase 4 estimate",
+  "others x driving time / 100 s",
+  "others x gates left"
+ ],
+ "note": "fitted by scripts/calibrate_waiting.py on training seeds 301-318; worst = 97.5% of the waits x 1.25"
+}

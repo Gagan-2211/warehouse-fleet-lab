@@ -1,0 +1,19 @@
+geometry_msgs/PoseStamped staging_pose   # Nav2 goal; ignored if skip_navigation
+bool skip_navigation
+---
+bool success
+string final_state
+string reason
+int32 recoveries
+float32 elapsed                          # simulated seconds
+float32 position_error                   # supervisor's own estimate, not ground truth
+float32 heading_error
+string target_method
+string controller                        # classical or learned; there is no silent fallback between them
+uint32 control_ticks                     # ALIGN ticks commanded by that controller
+uint32 limited_ticks                     # ticks where the safety limits changed its command
+float32 mean_inference_us
+---
+string state
+float32 position_error
+float32 heading_error

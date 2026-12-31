@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.16)
+project(fleet_control)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)  # unoptimised Eigen would make every compute-time figure meaningless
+endif()
+add_compile_options(-Wall -Wextra)
+find_package(ament_cmake REQUIRED)
+find_package(Eigen3 REQUIRED)
+set(DEPS rclcpp rclcpp_action nav2_msgs nav_msgs sensor_msgs geometry_msgs tf2_msgs)
+foreach(d ${DEPS})
+  find_package(${d} REQUIRED)
+endforeach()
+add_library(mpc STATIC src/mpc.cpp)
+target_include_directories(mpc PUBLIC include)
+target_link_libraries(mpc PUBLIC Eigen3::Eigen)
+add_executable(lane_controller src/lane_controller.cpp)  # one process per robot
+target_link_libraries(lane_controller mpc)
+ament_target_dependencies(lane_controller ${DEPS})
+find_package(rclcpp_components REQUIRED)
+add_executable(container src/container.cpp)            # Nav2's parts of one robot, ends like lane_controller
+ament_target_dependencies(container rclcpp rclcpp_components)
+add_executable(bench src/bench.cpp)                      # the same laws without ROS or Gazebo: tests and tuning
+target_link_libraries(bench mpc)
+find_package(gazebo_ros REQUIRED)
+find_package(std_msgs REQUIRED)
+add_library(tow SHARED plugins/tow.cpp)                  # drawbar between two robots, a Gazebo world plugin
+target_compile_options(tow PRIVATE -Wno-unused-parameter -Wno-deprecated-declarations)
+ament_target_dependencies(tow gazebo_ros geometry_msgs std_msgs)
+add_library(handler SHARED plugins/handler.cpp)          # new in Phase 8: fork and rails, a Gazebo world plugin
+target_compile_options(handler PRIVATE -Wno-unused-parameter -Wno-deprecated-declarations)
+ament_target_dependencies(handler gazebo_ros std_msgs)
+install(TARGETS lane_controller container bench DESTINATION lib/${PROJECT_NAME})
+install(TARGETS tow handler DESTINATION lib/${PROJECT_NAME})
+ament_package()
